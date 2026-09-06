@@ -3,1131 +3,1027 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chaima Charif — Cybersecurity Engineering Student</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<title>Chaima Charif — Cybersecurity Portfolio</title>
+<meta name="description" content="Chaima Charif — Cybersecurity Engineering student specializing in SOC operations, OT/ICS security and penetration testing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23E23B5E' d='M12 2 20 6v5c0 5-3.5 9-8 11-4.5-2-8-6-8-11V6z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#05070d;
-  --surface:#080d1a;
-  --surface2:#0c1220;
-  --border:rgba(0,210,255,0.12);
-  --border-hover:rgba(0,210,255,0.35);
-  --cyan:#00d2ff;
-  --cyan-dim:rgba(0,210,255,0.6);
-  --violet:#8b5cf6;
-  --pink:#ec4899;
-  --green:#10b981;
-  --yellow:#f59e0b;
-  --orange:#f97316;
-  --text:#e2eaf5;
-  --text-muted:#5a7a9d;
-  --text-dim:#8fa8c5;
-  --mono:'Space Mono',monospace;
-  --sans:'DM Sans',sans-serif;
-  --radius:6px;
-}
+  :root{
+    --bg:#0A0810;
+    --panel:#150F1A;
+    --panel-2:#1C1420;
+    --line:#332A38;
+    --white:#F6F1F3;
+    --muted:#B3A3AC;
+    --crimson:#E23B5E;
+    --crimson-deep:#5C1026;
+    --cyan:#3FE8DC;
+    --amber:#FFB454;
+    --sans:'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
 
-html{scroll-behavior:smooth;font-size:16px}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden;cursor:none}
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--white);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+    background-image:radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size:26px 26px;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--crimson); color:#fff;}
+  img,svg{display:block;}
 
-/* ── CURSOR ── */
-#cur{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--cyan);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s,width .25s,height .25s,background .25s;mix-blend-mode:screen}
-#cur-ring{position:fixed;width:34px;height:34px;border:1.5px solid rgba(0,210,255,0.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .1s ease,top .1s ease,width .25s,height .25s,border-color .25s}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
 
-/* ── CANVAS ── */
-#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+  /* ================= TOP NAV ================= */
+  .topnav{
+    position:sticky; top:0; z-index:60;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px;
+    background:rgba(10,8,16,0.55);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .topnav .logo{font-family:var(--mono); font-size:0.86rem; color:var(--white); letter-spacing:0.01em;}
+  .topnav .logo span{color:var(--cyan);}
+  .topnav nav{display:flex; align-items:center; gap:4px;}
+  .topnav nav a{
+    font-family:var(--mono); font-size:0.76rem; color:var(--muted);
+    padding:9px 14px; border-radius:100px; transition:color .15s ease, background .15s ease;
+  }
+  .topnav nav a:hover{color:var(--white); background:rgba(255,255,255,0.06);}
+  .topnav .gh-btn{
+    font-family:var(--mono); font-size:0.74rem; color:var(--white);
+    border:1px solid rgba(255,255,255,0.25); padding:8px 16px; border-radius:100px;
+    display:flex; align-items:center; gap:6px; margin-left:10px;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .topnav .gh-btn:hover{border-color:var(--cyan); background:rgba(63,232,220,0.08);}
+  .topnav .burger{display:none;}
+  @media (max-width:760px){
+    .topnav nav a{display:none;}
+    .topnav .gh-btn{display:none;}
+  }
 
-/* ── NAV ── */
-nav{
-  position:fixed;top:0;width:100%;z-index:500;
-  padding:1.2rem 2.5rem;
-  display:flex;align-items:center;justify-content:space-between;
-  background:rgba(5,7,13,0.85);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);
-}
-.nav-logo{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:0.1em}
-.nav-logo span{color:var(--text-muted)}
-.nav-links{display:flex;gap:2rem;align-items:center}
-.nav-links a{font-family:var(--mono);font-size:10px;letter-spacing:0.15em;color:var(--text-muted);text-decoration:none;transition:color .25s}
-.nav-links a:hover{color:var(--cyan)}
-.nav-cta{
-  font-family:var(--mono);font-size:10px;letter-spacing:0.15em;
-  padding:.5rem 1.2rem;border:1px solid var(--cyan);color:var(--cyan);
-  text-decoration:none;border-radius:3px;transition:all .25s;
-}
-.nav-cta:hover{background:rgba(0,210,255,0.1);box-shadow:0 0 20px rgba(0,210,255,0.2)}
+  /* ================= HERO ================= */
+  .hero{
+    position:relative;
+    margin:24px 24px 0;
+    border-radius:36px;
+    padding:56px 56px 56px;
+    min-height:82vh;
+    overflow:hidden;
+    background:
+      radial-gradient(120% 140% at 85% 15%, rgba(63,232,220,0.14), transparent 55%),
+      linear-gradient(150deg, #C9264F 0%, #7A1236 42%, #200711 88%);
+    box-shadow:0 40px 80px -30px rgba(226,59,94,0.35);
+  }
 
-/* ── SECTIONS ── */
-.sec{position:relative;z-index:10;padding:7rem 2.5rem}
-.inner{max-width:1100px;margin:0 auto;width:100%}
+  .hero-topleft{position:relative; z-index:3; max-width:520px;}
+  .hero-topleft .big{
+    font-family:var(--sans); font-weight:800;
+    font-size:clamp(2.4rem, 5.2vw, 4rem);
+    letter-spacing:-0.02em;
+    color:var(--white);
+    line-height:0.95;
+  }
+  .hero-topleft .small{
+    font-family:var(--sans); font-weight:400;
+    font-size:clamp(1.6rem, 3.4vw, 2.6rem);
+    color:rgba(246,241,243,0.65);
+    line-height:1.05;
+  }
 
-/* ── HERO ── */
-#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;z-index:10}
-.hero-wrap{max-width:860px;margin:0 auto;padding:2rem}
-.hero-status{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:var(--mono);font-size:10px;letter-spacing:0.2em;
-  color:var(--green);
-  background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);
-  padding:.4rem 1rem;border-radius:20px;margin-bottom:2.5rem;
-}
-.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse-green 2s infinite}
-@keyframes pulse-green{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}50%{box-shadow:0 0 0 6px transparent}}
-.hero-name{
-  font-family:var(--mono);font-weight:700;
-  font-size:clamp(2.8rem,8vw,6.5rem);
-  line-height:1;margin-bottom:1rem;
-}
-.hero-name .fn{color:var(--text);display:block}
-.hero-name .ln{
-  display:block;
-  background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
-.hero-title{
-  font-size:clamp(.95rem,2vw,1.15rem);color:var(--text-muted);
-  font-weight:300;letter-spacing:0.03em;margin-bottom:.75rem;line-height:1.6;
-}
-.hero-title strong{color:var(--cyan);font-weight:500}
-.hero-location{
-  font-family:var(--mono);font-size:10px;color:var(--text-muted);
-  letter-spacing:0.15em;margin-bottom:2.5rem;
-  display:flex;align-items:center;gap:.5rem;
-}
-.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3.5rem}
-.btn{
-  font-family:var(--mono);font-size:10px;letter-spacing:0.15em;
-  padding:.8rem 2rem;border-radius:3px;text-decoration:none;
-  transition:all .3s;display:inline-flex;align-items:center;gap:.5rem;cursor:none;
-}
-.btn-primary{background:var(--cyan);color:#000;border:1px solid var(--cyan)}
-.btn-primary:hover{background:#fff;box-shadow:0 0 30px rgba(0,210,255,.4)}
-.btn-secondary{background:transparent;color:var(--cyan);border:1px solid rgba(0,210,255,.4)}
-.btn-secondary:hover{border-color:var(--cyan);background:rgba(0,210,255,.08)}
-.btn-github{background:transparent;color:var(--text-muted);border:1px solid rgba(255,255,255,.12)}
-.btn-github:hover{border-color:rgba(255,255,255,.3);color:var(--text)}
+  .hero-badge{
+    position:absolute; top:52px; right:56px; z-index:4;
+    display:flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:0.72rem; font-weight:500;
+    color:var(--white);
+    background:rgba(10,8,16,0.35);
+    border:1px solid rgba(255,255,255,0.18);
+    backdrop-filter:blur(6px);
+    padding:9px 16px;
+    border-radius:100px;
+  }
+  .hero-badge .pulse{width:8px; height:8px; border-radius:50%; background:var(--cyan); box-shadow:0 0 6px var(--cyan); animation:pulseDot 1.8s ease-in-out infinite;}
+  @keyframes pulseDot{0%,100%{opacity:1;} 50%{opacity:0.35;}}
 
-.hero-metrics{display:flex;gap:2.5rem;padding-top:2.5rem;border-top:1px solid var(--border)}
-.metric{text-align:left}
-.metric-val{font-family:var(--mono);font-size:1.8rem;font-weight:700;color:var(--cyan)}
-.metric-val.v{color:var(--violet)}
-.metric-val.p{color:var(--pink)}
-.metric-label{font-family:var(--mono);font-size:9px;letter-spacing:0.15em;color:var(--text-muted);margin-top:.25rem}
+  .hero-email{
+    position:absolute; left:56px; bottom:36px; z-index:4;
+    font-family:var(--mono); font-size:0.82rem; color:var(--white);
+    opacity:0.9;
+  }
 
-/* ── SECTION HEADER ── */
-.sec-tag{font-family:var(--mono);font-size:10px;letter-spacing:0.3em;color:var(--cyan);margin-bottom:.75rem;display:flex;align-items:center;gap:.75rem}
-.sec-tag::before{content:'';width:30px;height:1px;background:var(--cyan)}
-h2.sec-title{font-family:var(--mono);font-size:clamp(1.6rem,3.5vw,2.8rem);font-weight:700;line-height:1.15;margin-bottom:3.5rem}
-h2.sec-title em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  /* inner "frame" */
+  .frame{
+    position:relative;
+    margin-top:36px;
+    border:1px solid rgba(255,255,255,0.22);
+    border-radius:22px;
+    padding:28px 32px 26px;
+    background:rgba(10,8,16,0.18);
+    backdrop-filter:blur(2px);
+    z-index:2;
+  }
+  .corner{position:absolute; width:22px; height:22px; opacity:0.9;}
+  .corner.tl{top:-1px; left:-1px; border-top:2px solid var(--cyan); border-left:2px solid var(--cyan); border-radius:22px 0 0 0;}
+  .corner.tr{top:-1px; right:-1px; border-top:2px solid var(--cyan); border-right:2px solid var(--cyan); border-radius:0 22px 0 0;}
+  .corner.bl{bottom:-1px; left:-1px; border-bottom:2px solid var(--cyan); border-left:2px solid var(--cyan); border-radius:0 0 0 22px;}
+  .corner.br{bottom:-1px; right:-1px; border-bottom:2px solid var(--cyan); border-right:2px solid var(--cyan); border-radius:0 0 22px 0;}
 
-/* ── ABOUT ── */
-.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem}
-.about-bio p{font-size:15px;color:var(--text-dim);line-height:1.85;margin-bottom:1.1rem;font-weight:300}
-.about-bio p strong{color:var(--text);font-weight:500}
-.about-bio p .hl{color:var(--cyan)}
+  .frame-top{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:8px;}
+  .frame-welcome{font-family:var(--mono); font-size:0.78rem; color:rgba(246,241,243,0.75);}
+  .frame-chip{
+    font-family:var(--mono); font-size:0.72rem; color:var(--white);
+    padding:7px 14px; border:1px solid rgba(255,255,255,0.25); border-radius:100px;
+  }
 
-.looking-for{
-  margin:2rem 0;padding:1.25rem 1.5rem;
-  border:1px solid rgba(16,185,129,.25);border-left:3px solid var(--green);
-  background:rgba(16,185,129,.05);border-radius:0 var(--radius) var(--radius) 0;
-}
-.looking-for-title{font-family:var(--mono);font-size:9px;letter-spacing:0.2em;color:var(--green);margin-bottom:.6rem}
-.looking-for p{font-size:13px;color:var(--text-dim);line-height:1.7;margin:0}
+  .frame-main{
+    display:grid;
+    grid-template-columns:1.15fr 1fr;
+    align-items:center;
+    gap:28px;
+    padding:26px 0 10px;
+    position:relative;
+  }
+  .frame-name{
+    font-family:var(--sans); font-weight:800;
+    font-size:clamp(2.4rem, 5.6vw, 4.6rem);
+    letter-spacing:-0.02em;
+    line-height:0.98;
+    color:var(--white);
+  }
+  .frame-role{
+    font-family:var(--mono); font-size:0.9rem; color:var(--cyan); margin-top:14px;
+  }
+  .frame-desc{margin-top:14px; color:rgba(246,241,243,0.78); font-size:0.94rem; max-width:420px;}
 
-.skills-block{margin-top:1.5rem}
-.skill-group{margin-bottom:1.25rem}
-.skill-group-title{font-family:var(--mono);font-size:9px;letter-spacing:0.25em;color:var(--text-muted);margin-bottom:.6rem}
-.skill-pills{display:flex;flex-wrap:wrap;gap:.4rem}
-.pill{
-  font-family:var(--mono);font-size:9px;letter-spacing:0.08em;
-  padding:.3rem .8rem;border-radius:2px;border:1px solid;
-  transition:all .2s;
-}
-.pill.c{border-color:rgba(0,210,255,.3);color:var(--cyan);background:rgba(0,210,255,.05)}
-.pill.c:hover{background:rgba(0,210,255,.12);transform:translateY(-1px)}
-.pill.v{border-color:rgba(139,92,246,.3);color:var(--violet);background:rgba(139,92,246,.05)}
-.pill.v:hover{background:rgba(139,92,246,.12);transform:translateY(-1px)}
-.pill.p{border-color:rgba(236,72,153,.3);color:var(--pink);background:rgba(236,72,153,.05)}
-.pill.p:hover{background:rgba(236,72,153,.12);transform:translateY(-1px)}
-.pill.g{border-color:rgba(16,185,129,.3);color:var(--green);background:rgba(16,185,129,.05)}
-.pill.g:hover{background:rgba(16,185,129,.12);transform:translateY(-1px)}
+  .hero-cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;}
+  .hcta{
+    font-family:var(--mono); font-size:0.8rem; padding:12px 22px; border-radius:100px;
+    border:1px solid rgba(255,255,255,0.3); color:var(--white);
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .hcta.primary{background:var(--white); color:#20050F; border-color:var(--white); font-weight:600;}
+  .hcta.primary:hover{background:var(--cyan); border-color:var(--cyan);}
+  .hcta:not(.primary):hover{border-color:var(--cyan); color:var(--cyan);}
 
-/* Certs & Education */
-.block-title{font-family:var(--mono);font-size:9px;letter-spacing:0.25em;color:var(--violet);margin-bottom:1.25rem}
-.cert-row{
-  display:flex;align-items:center;gap:.875rem;
-  padding:.875rem 1rem;margin-bottom:.4rem;
-  border:1px solid var(--border);background:var(--surface);
-  transition:all .25s;border-radius:var(--radius);
-}
-.cert-row:hover{border-color:var(--border-hover);transform:translateX(4px);background:var(--surface2)}
-.cert-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;background:var(--surface2)}
-.cert-info .cn{font-family:var(--mono);font-size:9px;letter-spacing:0.05em;color:var(--text)}
-.cert-info .co{font-size:11px;color:var(--text-muted);margin-top:2px}
+  /* hero artwork — original cybersecurity illustration, replaces avatar/terminal */
+  .hero-art{
+    position:relative;
+    aspect-ratio:1/1;
+    max-width:340px;
+    margin:0 auto;
+    display:flex; align-items:center; justify-content:center;
+    perspective:600px;
+    will-change:transform;
+  }
+  .hero-art .glow{
+    position:absolute; inset:6%;
+    background:radial-gradient(circle, rgba(63,232,220,0.35), rgba(226,59,94,0.18) 55%, transparent 75%);
+    filter:blur(18px);
+    border-radius:50%;
+    animation:glowPulse 5s ease-in-out infinite;
+  }
+  @keyframes glowPulse{0%,100%{opacity:0.55; transform:scale(0.96);} 50%{opacity:0.9; transform:scale(1.04);}}
+  .hero-art svg{position:relative; width:100%; height:100%;}
+  .ring-outer{transform-origin:50% 50%; animation:spin 18s linear infinite;}
+  .ring-outer.rev{animation-duration:26s; animation-direction:reverse;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .particle{animation:drift 3.6s ease-in-out infinite;}
+  .particle:nth-child(2){animation-delay:.6s;}
+  .particle:nth-child(3){animation-delay:1.2s;}
+  .particle:nth-child(4){animation-delay:1.8s;}
+  @keyframes drift{0%,100%{opacity:0.25; transform:translateY(0);} 50%{opacity:1; transform:translateY(-6px);}}
+  @media (max-width:860px){ .hero-art{max-width:240px;} }
 
-.edu-block{margin-top:2rem;padding:1.25rem;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius)}
-.edu-item{margin-bottom:1.1rem;padding-bottom:1.1rem;border-bottom:1px solid var(--border)}
-.edu-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
-.edu-deg{font-family:var(--mono);font-size:10px;color:var(--text);letter-spacing:0.05em}
-.edu-school{font-size:12px;color:var(--text-muted);margin-top:3px}
+  .scroll-note{
+    display:flex; align-items:center; gap:8px; margin-top:14px; justify-content:center;
+    font-family:var(--mono); font-size:0.72rem; color:rgba(246,241,243,0.7);
+  }
+  .scroll-note svg{width:18px; height:18px; color:var(--cyan);}
 
-/* ── PROJECTS ── */
-.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+  /* stat strip inside hero */
+  .stat-strip{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
+    margin-top:22px; border-top:1px solid rgba(255,255,255,0.14); padding-top:20px;
+  }
+  .stat{text-align:center;}
+  .stat .num{font-family:var(--sans); font-weight:800; font-size:1.7rem; color:var(--white);}
+  .stat .lab{font-family:var(--mono); font-size:0.66rem; color:rgba(246,241,243,0.6); margin-top:2px;}
+  @media (max-width:640px){ .stat-strip{grid-template-columns:repeat(2,1fr); row-gap:16px;} }
 
-/* IN-PROGRESS BADGE */
-.wip-badge{
-  display:inline-flex;align-items:center;gap:5px;
-  font-family:var(--mono);font-size:7px;letter-spacing:0.15em;
-  color:var(--orange);background:rgba(249,115,22,.08);
-  border:1px solid rgba(249,115,22,.3);padding:.2rem .6rem;
-  border-radius:2px;margin-bottom:.5rem;
-}
-.wip-dot{width:5px;height:5px;border-radius:50%;background:var(--orange);animation:pulse-wip 1.2s infinite}
-@keyframes pulse-wip{0%,100%{opacity:1}50%{opacity:.3}}
+  .frame-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    margin-top:22px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.14);
+  }
+  .explore-more{font-family:var(--mono); font-size:0.8rem; color:var(--white); display:flex; align-items:center; gap:6px;}
+  .explore-more:hover{color:var(--cyan);}
+  .follow-me{display:flex; align-items:center; gap:12px;}
+  .follow-me span{font-family:var(--mono); font-size:0.76rem; color:rgba(246,241,243,0.75);}
+  .social-icons{display:flex; gap:8px;}
+  .social-dot{
+    width:34px; height:34px; border-radius:50%;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.22);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:0.68rem; color:var(--white);
+    transition:background .15s ease, transform .15s ease;
+  }
+  .social-dot:hover{background:var(--cyan); color:#0A0810; transform:translateY(-2px);}
 
-.proj-card{
-  background:var(--bg);padding:1.75rem;
-  position:relative;overflow:hidden;transition:all .35s;cursor:none;
-  border-bottom:2px solid transparent;
-}
-.proj-card::before{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(0,210,255,.07) 0%,transparent 55%);
-  opacity:0;transition:opacity .3s;
-}
-.proj-card:hover::before{opacity:1}
-.proj-card:hover{background:rgba(0,210,255,.025);border-bottom-color:var(--cyan)}
-.proj-num{font-family:var(--mono);font-size:11px;color:var(--border-hover);margin-bottom:.5rem}
-.proj-cat{font-family:var(--mono);font-size:8px;letter-spacing:0.25em;margin-bottom:.875rem}
-.proj-cat.s{color:var(--cyan)} .proj-cat.a{color:var(--pink)} .proj-cat.d{color:var(--violet)} .proj-cat.n{color:var(--yellow)} .proj-cat.o{color:var(--orange)}
+  @media (max-width:860px){
+    .hero{margin:16px; padding:88px 24px 40px; border-radius:26px;}
+    .hero-badge{top:18px; right:18px; left:18px; justify-content:center;}
+    .hero-email{position:static; margin-top:28px; display:block;}
+    .frame-main{grid-template-columns:1fr;}
+  }
 
-/* ── PROJECT THUMBNAIL ZONE ── */
-.proj-thumb{
-  height:90px;border:1px solid rgba(255,255,255,.06);border-radius:3px;
-  margin-bottom:1rem;overflow:hidden;position:relative;background:var(--surface);
-  /* 
-   * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   * ZONE MINIATURE — Pour ajouter une image de preview :
-   *   <img src="ton-image.png" style="width:100%;height:100%;object-fit:cover;opacity:0.8">
-   * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   */
-}
-/* Le contenu fallback (terminal, barres, etc.) s'affiche si pas d'image */
-.proj-thumb .thumb-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+  /* ================= GENERIC SECTIONS ================= */
+  section{padding:110px 0 10px; scroll-margin-top:70px;}
+  .eyebrow{
+    font-family:var(--mono); font-size:0.74rem; color:var(--cyan);
+    display:flex; align-items:center; gap:8px; margin-bottom:16px;
+  }
+  .eyebrow::before{content:''; width:16px; height:1px; background:var(--cyan);}
+  h2.h-title{
+    font-family:var(--sans); font-weight:700; font-size:clamp(1.8rem,3.4vw,2.6rem);
+    letter-spacing:-0.01em; margin-bottom:10px;
+  }
+  .h-sub{color:var(--muted); max-width:600px; margin-bottom:48px; font-size:0.98rem;}
 
-.proj-card h3{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:0.04em;margin-bottom:.6rem;line-height:1.4;color:var(--text)}
-.proj-card p{font-size:12.5px;color:var(--text-muted);line-height:1.7;margin-bottom:1rem;font-weight:300}
-.proj-impact{
-  font-family:var(--mono);font-size:9px;letter-spacing:0.1em;color:var(--green);
-  background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);
-  padding:.3rem .7rem;border-radius:2px;display:inline-block;margin-bottom:1rem;
-}
-.proj-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
-.techs{display:flex;flex-wrap:wrap;gap:.3rem}
-.tech{font-family:var(--mono);font-size:8px;letter-spacing:0.08em;padding:.25rem .6rem;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.4);border-radius:2px;transition:all .2s}
-.proj-card:hover .tech{border-color:rgba(0,210,255,.2);color:rgba(0,210,255,.6)}
-.gh-link{
-  font-family:var(--mono);font-size:8px;letter-spacing:0.1em;
-  color:var(--text-muted);text-decoration:none;display:inline-flex;align-items:center;gap:4px;
-  border:1px solid rgba(255,255,255,.1);padding:.25rem .6rem;border-radius:2px;
-  transition:all .25s;flex-shrink:0;
-}
-.gh-link:hover{color:var(--cyan);border-color:rgba(0,210,255,.3)}
-.gh-link svg{opacity:.6}
+  /* about */
+  .about-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:48px; align-items:start;}
+  .about-grid p{color:#CDC1C7; max-width:600px;}
+  .about-grid p + p{margin-top:14px;}
+  .lang-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:24px;
+  }
+  .lang-card h3{font-family:var(--mono); font-size:0.76rem; color:var(--muted); margin-bottom:16px; font-weight:500;}
+  .lang-row{margin-bottom:14px;} .lang-row:last-child{margin-bottom:0;}
+  .lang-top{display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:6px;}
+  .lang-top .lvl{color:var(--muted); font-family:var(--mono); font-size:0.7rem;}
+  .bar{height:6px; background:var(--panel-2); border-radius:4px; overflow:hidden;}
+  .bar-fill{height:100%; background:linear-gradient(90deg, var(--cyan), var(--crimson)); border-radius:4px;}
 
-/* mini visuals */
-.vis-terminal{padding:.6rem .75rem;font-family:var(--mono);font-size:7px;line-height:1.8;color:var(--cyan)}
-.vis-terminal .dim{color:rgba(0,210,255,.4)}.vis-terminal .ok{color:var(--green)}.vis-terminal .warn{color:var(--yellow)}
-.tbar{display:flex;gap:4px;margin-bottom:6px}
-.td{width:6px;height:6px;border-radius:50%}
-.vis-bars{display:flex;align-items:flex-end;gap:3px;height:70px;padding:.5rem;justify-content:center}
-.vbar{border-radius:1px 1px 0 0;width:10px;background:linear-gradient(to top,var(--cyan),var(--violet))}
-.vis-map{height:100%;position:relative;background:radial-gradient(ellipse at 30% 50%,rgba(0,210,255,.04),transparent)}
-.mpt{position:absolute;width:5px;height:5px;border-radius:50%}
-.vis-pipeline{padding:.6rem .75rem;font-family:var(--mono);font-size:7px;display:flex;flex-direction:column;gap:5px;justify-content:center;height:100%}
-.pip-row{display:flex;align-items:center;gap:6px}
-.pip-dot{width:6px;height:6px;border-radius:50%}
-.pip-label{color:var(--text-muted);flex:1}
-.pip-status{font-size:7px}
+  /* quick-facts terminal strip */
+  .facts-panel{
+    margin-top:24px; background:#0D0710; border:1px solid var(--line); border-radius:14px;
+    padding:6px 0; overflow:hidden;
+  }
+  .fact-row{
+    display:flex; gap:10px; align-items:baseline; padding:10px 18px;
+    font-family:var(--mono); font-size:0.8rem; border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+  .fact-row:last-child{border-bottom:none;}
+  .fact-row .fk{color:var(--cyan); flex-shrink:0;}
+  .fact-row .fc{color:#7C6E77; flex-shrink:0;}
+  .fact-row .fv{color:#DCD3D8;}
 
-/* ── EXPERIENCE ── */
-.exp-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
-.timeline{position:relative;padding-left:2.5rem}
-.timeline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--cyan),var(--violet),transparent)}
-.tl-item{position:relative;margin-bottom:2.5rem;opacity:0;transform:translateX(-15px);transition:all .6s}
-.tl-item.vis{opacity:1;transform:translateX(0)}
-.tl-dot{position:absolute;left:-2.15rem;top:3px;width:12px;height:12px;border-radius:50%;border:2px solid var(--cyan);background:var(--bg);transition:all .3s}
-.tl-item:hover .tl-dot{background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
-.tl-date{font-family:var(--mono);font-size:9px;letter-spacing:0.15em;color:var(--text-muted);margin-bottom:.4rem}
-.tl-role{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--text);margin-bottom:.4rem}
-.tl-org{font-size:11px;color:var(--cyan);margin-bottom:.6rem}
-.tl-desc{font-size:13px;color:var(--text-muted);line-height:1.7;font-weight:300}
+  /* callout */
+  .callout{
+    margin-top:24px; padding:22px 24px; border-radius:16px;
+    background:rgba(226,59,94,0.08); border:1px solid rgba(226,59,94,0.3);
+  }
+  .callout .lab{font-family:var(--mono); font-size:0.7rem; color:var(--crimson); margin-bottom:8px; display:block;}
+  .callout p{color:#E9DEE2; font-size:0.92rem; max-width:none;}
 
-.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:.875rem}
-.stat-card{
-  border:1px solid var(--border);padding:1.5rem;text-align:center;
-  background:var(--surface);border-radius:var(--radius);transition:all .3s;
-  position:relative;overflow:hidden;
-}
-.stat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));transform:scaleX(0);transition:transform .3s;transform-origin:left}
-.stat-card:hover{border-color:var(--border-hover);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
-.stat-card:hover::after{transform:scaleX(1)}
-.stat-num{font-family:var(--mono);font-size:2.2rem;font-weight:700;background:linear-gradient(135deg,var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.stat-lbl{font-family:var(--mono);font-size:8px;letter-spacing:0.2em;color:var(--text-muted);margin-top:.4rem}
+  /* github callout */
+  .gh-callout{
+    margin-top:32px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+    padding:20px 24px; border-radius:16px; background:var(--panel); border:1px solid var(--line);
+  }
+  .gh-callout .l{font-family:var(--mono); font-size:0.72rem; color:var(--muted); margin-bottom:4px;}
+  .gh-callout .u{font-family:var(--mono); font-size:0.94rem; color:var(--cyan);}
+  .gh-callout .d{font-size:0.84rem; color:var(--muted); margin-top:2px;}
+  .gh-callout .arrow{font-family:var(--mono); color:var(--white);}
 
-.lab-block{margin-top:1.25rem;border:1px solid var(--border);padding:1.25rem;border-radius:var(--radius);background:var(--surface)}
-.lab-title{font-family:var(--mono);font-size:9px;letter-spacing:0.2em;color:var(--pink);margin-bottom:.875rem}
-.lab-item{
-  display:flex;align-items:center;gap:.5rem;
-  font-size:12.5px;color:var(--text-muted);margin-bottom:.4rem;font-weight:300;
-}
-.lab-item::before{content:'›';color:var(--cyan);font-family:var(--mono)}
+  /* education */
+  .edu-list{margin-top:20px; display:flex; flex-direction:column; gap:14px;}
+  .edu-item{
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    padding:18px 22px; border-radius:14px; background:var(--panel); border:1px solid var(--line);
+  }
+  .edu-item .deg{font-weight:600; font-size:0.96rem;}
+  .edu-item .sch{font-family:var(--mono); font-size:0.76rem; color:var(--cyan); margin-top:4px;}
+  .edu-item .yr{font-family:var(--mono); font-size:0.76rem; color:var(--muted); white-space:nowrap;}
+  .edu-item .mention{font-family:var(--mono); font-size:0.68rem; color:var(--amber); margin-top:4px;}
 
-/* ── CONTACT ── */
-#contact{text-align:center}
-.contact-tagline{font-size:15px;color:var(--text-muted);max-width:480px;margin:.5rem auto 3rem;font-weight:300;line-height:1.8}
-.contact-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:700px;margin:0 auto 1rem}
-.contact-card{
-  border:1px solid var(--border);padding:1.75rem 1rem;
-  background:var(--surface);border-radius:var(--radius);
-  text-decoration:none;transition:all .3s;display:block;
-}
-.contact-card:hover{border-color:var(--cyan);background:rgba(0,210,255,.05);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.4)}
-.cc-icon{font-size:1.8rem;margin-bottom:.75rem}
-.cc-label{font-family:var(--mono);font-size:9px;letter-spacing:0.2em;color:var(--text-muted);margin-bottom:.4rem}
-.cc-val{font-family:var(--mono);font-size:10px;color:var(--cyan);word-break:break-all}
-.availability{
-  display:inline-flex;align-items:center;gap:.6rem;
-  font-family:var(--mono);font-size:10px;letter-spacing:0.15em;
-  color:var(--green);background:rgba(16,185,129,.08);
-  border:1px solid rgba(16,185,129,.25);padding:.6rem 1.5rem;
-  border-radius:20px;margin-top:1.5rem;
-}
+  /* skills */
+  .skill-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;}
+  .skill-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:24px;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .skill-card:hover{border-color:var(--crimson); transform:translateY(-3px);}
+  .skill-card .emoji{font-size:1.6rem; margin-bottom:12px; display:block;}
+  .skill-card h3{font-family:var(--sans); font-weight:600; font-size:1rem; margin-bottom:12px;}
+  .chips{display:flex; flex-wrap:wrap; gap:7px;}
+  .chip{
+    font-size:0.75rem; color:#CDC1C7; border:1px solid var(--line);
+    padding:5px 10px; border-radius:100px; background:var(--panel-2);
+  }
+  @media (max-width:860px){ .skill-grid{grid-template-columns:1fr;} }
 
-/* ── FOOTER ── */
-footer{
-  position:relative;z-index:10;padding:2rem 2.5rem;
-  border-top:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;
-  font-family:var(--mono);font-size:9px;letter-spacing:0.15em;color:var(--text-muted);
-}
+  /* experience */
+  .timeline{position:relative; padding-left:34px;}
+  .timeline::before{content:''; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
+    background:linear-gradient(180deg, var(--cyan), var(--crimson));}
+  .tl-item{position:relative; padding-bottom:44px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:''; position:absolute; left:-34px; top:4px; width:13px; height:13px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--cyan);
+  }
+  .tl-item.primary::before{border-color:var(--crimson); box-shadow:0 0 0 4px rgba(226,59,94,0.15);}
+  .tl-head{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:baseline;}
+  .tl-head h3{font-family:var(--sans); font-weight:600; font-size:1.06rem;}
+  .tl-when{font-family:var(--mono); font-size:0.74rem; color:var(--muted); white-space:nowrap;}
+  .tl-org{color:var(--cyan); font-size:0.88rem; margin:4px 0 12px;}
+  .tl-item ul{padding-left:18px; color:#CDC1C7; font-size:0.94rem;}
+  .tl-item li{margin-bottom:7px;} .tl-item li::marker{color:var(--crimson);}
+  .tl-item p.desc{color:#CDC1C7; font-size:0.94rem; max-width:640px;}
 
-/* ── SCROLL REVEAL ── */
-.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
-.reveal.vis{opacity:1;transform:translateY(0)}
+  .glance-row{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:44px 0;}
+  .glance{text-align:center; padding:22px; border-radius:16px; background:var(--panel); border:1px solid var(--line);}
+  .glance .num{font-family:var(--sans); font-weight:800; font-size:2rem; color:var(--cyan);}
+  .glance .lab{font-family:var(--mono); font-size:0.7rem; color:var(--muted); margin-top:4px;}
+  @media (max-width:640px){ .glance-row{grid-template-columns:1fr;} }
 
-/* ── ANIMATIONS ── */
-@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  .tech-eyebrow{margin-top:24px;}
+  .tech-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
+  .tech-item{
+    font-family:var(--mono); font-size:0.78rem; color:#CDC1C7;
+    padding:12px 16px; border-radius:10px; background:var(--panel); border:1px solid var(--line);
+  }
+  @media (max-width:860px){ .tech-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .tech-grid{grid-template-columns:1fr;} }
 
-.hero-wrap > *{opacity:0;animation:fadeUp .8s forwards}
-.hero-wrap > *:nth-child(1){animation-delay:.1s}
-.hero-wrap > *:nth-child(2){animation-delay:.25s}
-.hero-wrap > *:nth-child(3){animation-delay:.4s}
-.hero-wrap > *:nth-child(4){animation-delay:.5s}
-.hero-wrap > *:nth-child(5){animation-delay:.6s}
-.hero-wrap > *:nth-child(6){animation-delay:.75s}
-.hero-wrap > *:nth-child(7){animation-delay:.9s}
+  /* projects */
+  .filter-tabs{display:flex; gap:10px; margin-bottom:32px;}
+  .filter-tabs button{
+    font-family:var(--mono); font-size:0.76rem; color:var(--muted);
+    background:transparent; border:1px solid var(--line); padding:9px 18px; border-radius:100px;
+    cursor:pointer; transition:border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .filter-tabs button.active{color:var(--white); border-color:var(--cyan); background:rgba(63,232,220,0.08);}
 
-/* ── HERO TERMINAL BOX ── */
-.hero-terminal{
-  font-family:var(--mono);font-size:11px;
-  border:1px solid var(--border);background:var(--surface);
-  border-radius:var(--radius);padding:1rem 1.25rem;
-  text-align:left;margin-bottom:2rem;position:relative;overflow:hidden;
-  max-width:520px;
-}
-.hero-terminal::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink))}
-.ht-line{color:var(--text-muted);line-height:1.9;display:flex;gap:.5rem}
-.ht-line .prompt{color:var(--cyan);flex-shrink:0}
-.ht-line .val{color:var(--text)}
-.ht-line .val.g{color:var(--green)}
-.ht-line .val.y{color:var(--yellow)}
+  .proj-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:18px;}
+  .proj-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:24px;
+    position:relative; overflow:hidden; transition:transform .15s ease, border-color .15s ease;
+  }
+  .proj-card::before{content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg, var(--crimson), var(--cyan));}
+  .proj-card:hover{transform:translateY(-3px); border-color:var(--cyan);}
+  .proj-meta{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;}
+  .proj-cat{font-family:var(--mono); font-size:0.66rem; color:var(--cyan);}
+  .proj-status{font-family:var(--mono); font-size:0.62rem; padding:3px 10px; border-radius:100px; white-space:nowrap;}
+  .proj-status.done{color:var(--cyan); border:1px solid rgba(63,232,220,0.4); background:rgba(63,232,220,0.08);}
+  .proj-status.wip{color:var(--amber); border:1px solid rgba(255,180,84,0.4); background:rgba(255,180,84,0.08);}
+  .readout{
+    font-family:var(--mono); font-size:0.7rem; color:#9E939A;
+    background:#0D0710; border:1px solid var(--line); border-radius:8px;
+    padding:10px 12px; margin-bottom:12px; white-space:pre-wrap; line-height:1.5;
+  }
+  .proj-card h3{font-family:var(--sans); font-weight:600; font-size:1rem; margin-bottom:8px;}
+  .proj-card p{font-size:0.88rem; color:#B9AEB4; margin-bottom:8px;}
+  .proj-outcome{font-size:0.82rem; color:var(--cyan); margin-bottom:14px;}
+  .proj-foot{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;}
+  .proj-stack{display:flex; flex-wrap:wrap; gap:6px; font-family:var(--mono); font-size:0.68rem; color:var(--cyan);}
+  .proj-stack span:not(:last-child)::after{content:' /'; color:#5A4E56;}
+  .proj-link{font-family:var(--mono); font-size:0.72rem; color:var(--white); border:1px solid var(--line); padding:5px 12px; border-radius:100px; white-space:nowrap;}
+  .proj-link:hover{border-color:var(--cyan); color:var(--cyan);}
+  .proj-link.soon{color:var(--muted); pointer-events:none;}
+  .proj-card.hidden{display:none;}
+  @media (max-width:860px){ .proj-grid{grid-template-columns:1fr;} }
 
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar{width:3px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:2px}
+  /* certs */
+  .cert-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  .cert{display:flex; align-items:center; gap:14px;
+    padding:18px 22px; background:var(--panel); border:1px solid var(--line); border-radius:16px;}
+  .cert .ic{font-size:1.4rem; flex-shrink:0;}
+  .cert .name{font-size:0.92rem;}
+  .cert .issuer{font-family:var(--mono); font-size:0.7rem; color:var(--muted); margin-top:3px;}
+  @media (max-width:860px){ .cert-grid{grid-template-columns:1fr;} }
 
-/* ── RESPONSIVE ── */
-@media(max-width:900px){
-  .proj-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:768px){
-  .proj-grid{grid-template-columns:1fr}
-  .about-grid{grid-template-columns:1fr}
-  .exp-layout{grid-template-columns:1fr}
-  .contact-cards{grid-template-columns:1fr}
-  nav{padding:1rem 1.2rem}
-  .nav-links{display:none}
-  .sec{padding:5rem 1.2rem}
-  .hero-wrap{padding:1rem}
-  .hero-metrics{gap:1.5rem;flex-wrap:wrap}
-  footer{flex-direction:column;gap:.5rem;text-align:center}
-}
+  /* contact - bookend hero style */
+  .contact-card{
+    border-radius:32px; padding:56px; position:relative; overflow:hidden;
+    background:
+      radial-gradient(100% 130% at 15% 85%, rgba(63,232,220,0.14), transparent 55%),
+      linear-gradient(150deg, #7A1236 0%, #2A0A18 70%, #150910 100%);
+  }
+  .contact-card h2{font-size:clamp(1.9rem,4vw,2.7rem); font-weight:800; margin-bottom:10px;}
+  .contact-card > p{color:rgba(246,241,243,0.78); max-width:520px; margin-bottom:8px;}
+  .contact-card .tagline{font-family:var(--mono); font-size:0.78rem; color:var(--cyan); margin-bottom:32px; display:inline-block;}
+  .contact-grid2{display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:rgba(255,255,255,0.12); border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,0.12);}
+  .c-item{background:rgba(10,8,16,0.35); padding:20px; transition:background .15s ease;}
+  .c-item:hover{background:rgba(10,8,16,0.55);}
+  .c-item .ic{font-size:1.2rem; margin-bottom:8px;}
+  .c-item .k{font-family:var(--mono); font-size:0.66rem; color:rgba(246,241,243,0.55); margin-bottom:5px;}
+  .c-item .v{font-family:var(--mono); font-size:0.82rem; color:var(--white); word-break:break-word;}
+  @media (max-width:760px){ .contact-grid2{grid-template-columns:1fr 1fr;} }
+  @media (max-width:460px){ .contact-grid2{grid-template-columns:1fr;} }
+
+  footer{
+    font-family:var(--mono); font-size:0.72rem; color:#544A50;
+    padding:40px 0 60px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; text-align:center;
+  }
+
+  #toTop{
+    position:fixed; bottom:26px; right:26px; z-index:50;
+    width:46px; height:46px; border-radius:50%;
+    background:var(--panel); border:1px solid var(--line); color:var(--white);
+    font-size:1rem; cursor:pointer; opacity:0; pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease, border-color .2s ease;
+  }
+  #toTop.show{opacity:1; pointer-events:auto;}
+  #toTop:hover{border-color:var(--cyan); transform:translateY(-2px);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+  a:focus-visible, button:focus-visible{outline:2px solid var(--cyan); outline-offset:2px;}
 </style>
 </head>
 <body>
 
-<div id="cur"></div>
-<div id="cur-ring"></div>
-<canvas id="bg-canvas"></canvas>
+<div class="topnav">
+  <div class="logo">// <span>CHAIMA.CHARIF.SEC</span></div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="gh-btn" href="https://github.com/C-Charif" target="_blank" rel="noopener">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9 L15 15 M15 9 L9 15"/></svg>
+    GitHub
+  </a>
+</div>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo"><span>//</span> CHAIMA.CHARIF<span>.SEC</span></div>
-  <div class="nav-links">
-    <a href="#about">ABOUT</a>
-    <a href="#projects">PROJECTS</a>
-    <a href="#experience">EXPERIENCE</a>
-    <a href="#contact">CONTACT</a>
+<section class="hero" id="home">
+  <div class="hero-topleft">
+    <div class="big">SECURITY</div>
+    <div class="small">PORTFOLIO</div>
   </div>
-  <a href="mailto:c.charif1407@uca.ac.ma" class="nav-cta">STAGE PFA</a>
-</nav>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-wrap">
-    <div class="hero-status">
-      <span class="status-dot"></span>
-      ACTIVELY SEEKING PFA INTERNSHIP — 2025/2026
-    </div>
-    <h1 class="hero-name">
-      <span class="fn">CHAIMA</span>
-      <span class="ln">CHARIF</span>
-    </h1>
-    <p class="hero-title">
-      <strong>Cybersecurity Engineering Student</strong> — FSTG Marrakech (SIT)<br>
-      Offensive &amp; Defensive Security · CTF Player &amp; Organizer · Full-Stack Developer
-    </p>
-    <div class="hero-location">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      MARRAKECH, MOROCCO &nbsp;·&nbsp; AVAILABLE FOR REMOTE / RELOCATION
-    </div>
-    <div class="hero-terminal">
-      <div class="ht-line"><span class="prompt">$</span><span class="val">whoami</span></div>
-      <div class="ht-line"><span class="prompt">›</span><span class="val">Chaima Charif — Cybersecurity Engineering Student (SIT)</span></div>
-      <div class="ht-line"><span class="prompt">$</span><span class="val">status</span></div>
-      <div class="ht-line"><span class="prompt">›</span><span class="val g">● Disponible — Recherche Stage PFA 2025/2026</span></div>
-      <div class="ht-line"><span class="prompt">$</span><span class="val">skills --top</span></div>
-      <div class="ht-line"><span class="prompt">›</span><span class="val y">Pentest · SIEM · pfSense · CTF · Python · Linux</span></div>
-    </div>
-    <div class="hero-actions">
-      <a href="#projects" class="btn btn-primary">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        VIEW MY WORK
-      </a>
-      <a href="#contact" class="btn btn-secondary">GET IN TOUCH</a>
-      <a href="https://github.com/C-Charif" target="_blank" class="btn btn-github">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.72.08-.72 1.2.08 1.83 1.23 1.83 1.23 1.06 1.82 2.79 1.29 3.47.99.11-.77.42-1.29.76-1.59-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013.01-.4c1.02 0 2.05.14 3.01.4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        GITHUB
-      </a>
-    </div>
-    <div class="hero-metrics">
-      <div class="metric"><div class="metric-val">12+</div><div class="metric-label">PROJECTS</div></div>
-      <div class="metric"><div class="metric-val v">4</div><div class="metric-label">CERTIFICATIONS</div></div>
-      <div class="metric"><div class="metric-val p">4</div><div class="metric-label">CTF EVENTS</div></div>
-      <div class="metric"><div class="metric-val" style="color:var(--green)">3</div><div class="metric-label">LANGUAGES</div></div>
+  <div class="hero-badge">
+    <span class="pulse"></span>
+    OPEN TO OPPORTUNITIES // SOC · OT-ICS · PENTEST
+  </div>
+
+  <div class="wrap" style="padding:0;">
+    <div class="frame">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+
+      <div class="frame-top">
+        <span class="frame-welcome">Welcome to my portfolio</span>
+        <span class="frame-chip">FSTG Marrakech · SIT</span>
+      </div>
+
+      <div class="frame-main">
+        <div>
+          <h1 class="frame-name">CHAIMA<br>CHARIF</h1>
+          <div class="frame-role">Cybersecurity Engineering Student — Offensive &amp; Defensive Security · CTF Player &amp; Organizer · Full-Stack Developer</div>
+          <div class="frame-desc">Marrakech, Morocco — available for remote / relocation.</div>
+
+          <div class="hero-cta-row">
+            <a class="hcta primary" href="#projects">View my work</a>
+            <a class="hcta" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="hero-art">
+            <div class="glow"></div>
+            <svg viewBox="0 0 200 200" role="img" aria-labelledby="heroArtTitle">
+              <title id="heroArtTitle">Shield and padlock illustration surrounded by circuit traces, representing layered cyber defense</title>
+              <defs>
+                <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E23B5E"/>
+                  <stop offset="100%" stop-color="#7A1236"/>
+                </linearGradient>
+              </defs>
+              <g class="ring-outer">
+                <circle cx="100" cy="100" r="92" fill="none" stroke="#3FE8DC" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 10"/>
+              </g>
+              <g class="ring-outer rev">
+                <circle cx="100" cy="100" r="76" fill="none" stroke="#E23B5E" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="2 8"/>
+              </g>
+              <g stroke="rgba(246,241,243,0.28)" stroke-width="1" fill="none">
+                <path d="M100 8 L100 28"/>
+                <path d="M100 192 L100 172"/>
+                <path d="M8 100 L28 100"/>
+                <path d="M192 100 L172 100"/>
+                <path d="M35 35 L50 50"/>
+                <path d="M165 35 L150 50"/>
+                <path d="M35 165 L50 150"/>
+                <path d="M165 165 L150 150"/>
+              </g>
+              <g fill="#3FE8DC">
+                <circle class="particle" cx="100" cy="14" r="2.6"/>
+                <circle class="particle" cx="14" cy="100" r="2.6"/>
+                <circle class="particle" cx="186" cy="100" r="2.6"/>
+                <circle class="particle" cx="100" cy="186" r="2.6"/>
+              </g>
+              <path d="M100 42 L142 58 V96 C142 126 124 148 100 158 C76 148 58 126 58 96 V58 Z" fill="url(#shieldGrad)" stroke="#3FE8DC" stroke-width="1.6"/>
+              <g transform="translate(100,102)">
+                <rect x="-14" y="-4" width="28" height="22" rx="4" fill="#F6F1F3"/>
+                <path d="M-8 -4 V-12 a8 8 0 0 1 16 0 V-4" fill="none" stroke="#F6F1F3" stroke-width="3.4"/>
+                <circle cx="0" cy="8" r="3" fill="#7A1236"/>
+              </g>
+            </svg>
+          </div>
+          <div class="scroll-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4 Q16 8 12 12 Q8 16 12 20"/></svg>
+            <span>Scroll to explore</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><div class="num">12+</div><div class="lab">PROJECTS</div></div>
+        <div class="stat"><div class="num">4</div><div class="lab">CERTIFICATIONS</div></div>
+        <div class="stat"><div class="num">3</div><div class="lab">CTF EVENTS</div></div>
+        <div class="stat"><div class="num">3</div><div class="lab">LANGUAGES</div></div>
+      </div>
+
+      <div class="frame-bottom">
+        <a class="explore-more" href="#about">EXPLORE MORE →</a>
+        <div class="follow-me">
+          <span>Follow me</span>
+          <div class="social-icons">
+            <a class="social-dot" href="https://www.linkedin.com/in/charif-chaima-28552434b" target="_blank" rel="noopener" title="LinkedIn">in</a>
+            <a class="social-dot" href="https://github.com/C-Charif" target="_blank" rel="noopener" title="GitHub">gh</a>
+            <a class="social-dot" href="mailto:c.charif1407@uca.ac.ma" title="Email">@</a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
+
+  <div class="hero-email">c.charif1407@uca.ac.ma</div>
 </section>
 
-<!-- ABOUT -->
-<section class="sec" id="about">
-  <div class="inner">
-    <div class="sec-tag">01 · ABOUT</div>
-    <h2 class="sec-title reveal">Who I <em>Am</em></h2>
+<main class="wrap">
+
+  <section id="about">
+    <div class="eyebrow">01 · about</div>
+    <h2 class="h-title">Who I Am</h2>
+    <p class="h-sub">What I work on, and where it started.</p>
+
     <div class="about-grid">
-      <div class="reveal">
-        <div class="about-bio">
-          <p>I'm a <strong>cybersecurity engineering student</strong> at FSTG Marrakech, in the <strong>Security Information Technologies (SIT)</strong> program. My work spans both the offensive and defensive sides of security — from deploying enterprise-grade SIEM systems to building and analyzing malware in controlled environments.</p>
-          <p>I co-organize and compete in <strong>CTF competitions</strong> through the CSC Club, where I design challenges covering web exploitation, cryptography, OSINT and forensics. I've also presented <strong>cybersecurity workshops</strong> to help junior students understand attack vectors and defense strategies.</p>
-          <p>My dev skills complement my security background: I build <strong>full-stack applications</strong>, mobile apps and DevOps pipelines — giving me a real-world attacker's perspective when writing code.</p>
-        </div>
-        <div class="looking-for">
-          <div class="looking-for-title">// WHAT I'M LOOKING FOR</div>
-          <p>Recherche un <span class="hl">Stage PFA</span> (Projet de Fin d'Année) en <span class="hl">Penetration Testing</span>, <span class="hl">SOC / SIEM</span>, <span class="hl">Sécurité Réseau</span> ou <span class="hl">Cybersécurité Offensive</span>. Disponible au Maroc ou à distance.</p>
-        </div>
-        <div class="skills-block">
-          <div class="skill-group">
-            <div class="skill-group-title">// SECURITY</div>
-            <div class="skill-pills">
-              <span class="pill c">Penetration Testing</span><span class="pill c">SIEM · Wazuh</span><span class="pill c">OSINT</span><span class="pill c">CTF</span><span class="pill c">Network Security</span><span class="pill c">SCADA / ICS</span><span class="pill c">Malware Analysis</span><span class="pill c">Forensics</span><span class="pill c">Metasploit</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <div class="skill-group-title">// DEVELOPMENT</div>
-            <div class="skill-pills">
-              <span class="pill v">Python</span><span class="pill v">Java</span><span class="pill v">PHP · Laravel</span><span class="pill v">React</span><span class="pill v">Node.js</span><span class="pill v">C</span><span class="pill v">Android</span><span class="pill v">WordPress</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <div class="skill-group-title">// INFRASTRUCTURE & DEVOPS</div>
-            <div class="skill-pills">
-              <span class="pill p">Proxmox</span><span class="pill p">Linux Admin</span><span class="pill p">Windows Server</span><span class="pill p">pfSense Firewall</span><span class="pill p">GitLab CI/CD</span><span class="pill p">Docker</span><span class="pill p">Active Directory</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <div class="skill-group-title">// LANGUAGES</div>
-            <div class="skill-pills">
-              <span class="pill g">Arabic (Native)</span><span class="pill g">English (B2)</span><span class="pill g">French (B1)</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div>
+        <p>I'm a cybersecurity engineering student at FSTG Marrakech, in the Security Information Technologies (SIT) program. My work spans both the offensive and defensive sides of security — from deploying enterprise-grade SIEM systems to building and analyzing malware in controlled environments.</p>
+        <p>I co-organize and compete in CTF competitions through the CSC Club, where I design challenges covering web exploitation, cryptography, OSINT and forensics. I've also presented cybersecurity workshops to help junior students understand attack vectors and defense strategies.</p>
+        <p>My dev skills complement my security background: I build full-stack applications, mobile apps and DevOps pipelines — giving me a real-world attacker's perspective when writing code.</p>
 
-      <div class="reveal" style="transition-delay:.18s">
-        <div class="block-title">// CERTIFICATIONS</div>
-        <div class="cert-row"><div class="cert-icon">🛡️</div><div class="cert-info"><div class="cn">INTRODUCTION TO CYBERSECURITY</div><div class="co">Cisco Networking Academy</div></div></div>
-        <div class="cert-row"><div class="cert-icon">⚔️</div><div class="cert-info"><div class="cn">ETHICAL HACKER</div><div class="co">Cisco Networking Academy</div></div></div>
-        <div class="cert-row"><div class="cert-icon">🔐</div><div class="cert-info"><div class="cn">CRITICAL INFRASTRUCTURE PROTECTION</div><div class="co">OPSWAT Academy</div></div></div>
-        <div class="cert-row"><div class="cert-icon">🌐</div><div class="cert-info"><div class="cn">CC — INTRO TO CYBERSECURITY</div><div class="co">ISC²</div></div></div>
-
-        <div class="edu-block" style="margin-top:1.75rem">
-          <div class="block-title">// EDUCATION</div>
-          <div class="edu-item">
-            <div class="edu-deg">ENGINEERING CYCLE · SIT (Security Information Technologies)</div>
-            <div class="edu-school">FSTG Marrakech · 2025 → Present</div>
-          </div>
-          <div class="edu-item">
-            <div class="edu-deg">DEUG · Mathematics &amp; Computer Science</div>
-            <div class="edu-school">FS Ben Msick, Casablanca · 2022 → 2024</div>
-          </div>
-          <div class="edu-item">
-            <div class="edu-deg">BACCALAURÉAT · Mathematics (Option A)</div>
-            <div class="edu-school">Lycée Errachdi, Boujdour · 2022 · Mention Bien</div>
-          </div>
+        <div class="callout">
+          <span class="lab">// what I'm looking for</span>
+          <p>Open to SOC analysis, OT/ICS security, network security, or offensive security roles — based in Marrakech, available remotely or on-site.</p>
         </div>
 
-        <div style="margin-top:1.25rem;border:1px solid rgba(255,255,255,.1);padding:1.25rem;border-radius:var(--radius);background:var(--surface);display:flex;align-items:center;gap:1rem">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="rgba(255,255,255,.5)"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.72.08-.72 1.2.08 1.83 1.23 1.83 1.23 1.06 1.82 2.79 1.29 3.47.99.11-.77.42-1.29.76-1.59-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013.01-.4c1.02 0 2.05.14 3.01.4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        <div class="gh-callout">
           <div>
-            <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:.3rem">GITHUB PROFILE</div>
-            <a href="https://github.com/C-Charif" target="_blank" style="font-family:var(--mono);font-size:11px;color:var(--cyan);text-decoration:none">github.com/C-Charif →</a>
-            <div style="font-size:11px;color:var(--text-muted);margin-top:.25rem">Source code for projects &amp; labs</div>
+            <div class="l">GITHUB PROFILE</div>
+            <div class="u">github.com/C-Charif</div>
+            <div class="d">Source code for projects &amp; labs</div>
           </div>
+          <a class="arrow" href="https://github.com/C-Charif" target="_blank" rel="noopener">→</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="lang-card">
+          <h3>LANGUAGES</h3>
+          <div class="lang-row">
+            <div class="lang-top"><span>Arabic</span><span class="lvl">Native</span></div>
+            <div class="bar"><div class="bar-fill" style="width:100%"></div></div>
+          </div>
+          <div class="lang-row">
+            <div class="lang-top"><span>English</span><span class="lvl">B2</span></div>
+            <div class="bar"><div class="bar-fill" style="width:75%"></div></div>
+          </div>
+          <div class="lang-row">
+            <div class="lang-top"><span>French</span><span class="lvl">B1</span></div>
+            <div class="bar"><div class="bar-fill" style="width:55%"></div></div>
+          </div>
+        </div>
+
+        <div class="facts-panel">
+          <div class="fact-row"><span class="fc">$</span><span class="fk">whoami</span></div>
+          <div class="fact-row"><span class="fc">›</span><span class="fv">Chaima Charif — Cybersecurity Engineering Student (SIT)</span></div>
+          <div class="fact-row"><span class="fc">$</span><span class="fk">status</span></div>
+          <div class="fact-row"><span class="fc">›</span><span class="fv">● Open to opportunities — SOC / OT-ICS / Pentest</span></div>
+          <div class="fact-row"><span class="fc">$</span><span class="fk">skills --top</span></div>
+          <div class="fact-row"><span class="fc">›</span><span class="fv">Pentest · SIEM · pfSense · CTF · Python · Linux</span></div>
         </div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- PROJECTS -->
-<section class="sec" id="projects">
-  <div class="inner">
-    <div class="sec-tag">02 · PROJECTS</div>
-    <h2 class="sec-title reveal">What I've <em>Built</em></h2>
-
-    <!-- LEGEND -->
-    <div class="reveal" style="display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem;flex-wrap:wrap">
-      <div style="display:flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:9px;color:var(--text-muted)">
-        <div style="width:8px;height:8px;border-radius:50%;background:var(--green)"></div> COMPLETED
+    <div class="edu-list">
+      <div class="edu-item">
+        <div>
+          <div class="deg">Engineering Cycle · SIT (Security Information Technologies)</div>
+          <div class="sch">FSTG Marrakech</div>
+        </div>
+        <div class="yr">2024 → Present</div>
       </div>
-      <div style="display:flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:9px;color:var(--text-muted)">
-        <div style="width:8px;height:8px;border-radius:50%;background:var(--orange);animation:pulse-wip 1.2s infinite"></div> IN PROGRESS
+      <div class="edu-item">
+        <div>
+          <div class="deg">DEUG · Mathematics &amp; Computer Science</div>
+          <div class="sch">FS Ben Msick, Casablanca</div>
+        </div>
+        <div class="yr">2022 → 2024</div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <div class="deg">Baccalauréat · Mathematics (Option A)</div>
+          <div class="sch">Lycée Errachdi, Boujdour</div>
+          <div class="mention">Mention Bien</div>
+        </div>
+        <div class="yr">2022</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow">skills</div>
+    <h2 class="h-title">Technical skills</h2>
+    <p class="h-sub">Grouped by how they get used — security, development, and the infrastructure underneath it all.</p>
+
+    <div class="skill-grid">
+      <div class="skill-card">
+        <span class="emoji">🛡️</span>
+        <h3>Security</h3>
+        <div class="chips">
+          <span class="chip">Penetration Testing</span>
+          <span class="chip">SIEM · Wazuh</span>
+          <span class="chip">OSINT</span>
+          <span class="chip">CTF</span>
+          <span class="chip">Network Security</span>
+          <span class="chip">SCADA / ICS</span>
+          <span class="chip">Malware Analysis</span>
+          <span class="chip">Forensics</span>
+          <span class="chip">Metasploit</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="emoji">💻</span>
+        <h3>Development</h3>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">Java</span>
+          <span class="chip">PHP · Laravel</span>
+          <span class="chip">React</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">C</span>
+          <span class="chip">Android</span>
+          <span class="chip">WordPress</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="emoji">⚙️</span>
+        <h3>Infrastructure &amp; DevOps</h3>
+        <div class="chips">
+          <span class="chip">Proxmox</span>
+          <span class="chip">Linux Admin</span>
+          <span class="chip">Windows Server</span>
+          <span class="chip">pfSense Firewall</span>
+          <span class="chip">GitLab CI/CD</span>
+          <span class="chip">Docker</span>
+          <span class="chip">Active Directory</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="eyebrow">03 · experience</div>
+    <h2 class="h-title">My Journey</h2>
+    <p class="h-sub">Internship, lab work, and community involvement — most recent first.</p>
+
+    <div class="timeline">
+      <div class="tl-item primary">
+        <div class="tl-head"><h3>OT/ICS Cybersecurity Intern (PFA)</h3><span class="tl-when">Jul – Aug 2026</span></div>
+        <div class="tl-org">Ciments du Maroc — Heidelberg Materials · Marrakech</div>
+        <ul>
+          <li>Conducted an OT/ICS cybersecurity maturity audit of the raw grinding line's Siemens SIMATIC PCS7/CEMAT DCS against IEC 62443, following an ISO 19011 four-phase methodology.</li>
+          <li>Designed a 24-criterion maturity assessment (FR1–FR7 + organizational domains) with automated scoring; led operator interviews and on-site technical review.</li>
+          <li>Built and tested a custom Python-based Modbus PLC simulator with integrated intrusion-detection logging, demonstrating an unauthenticated protocol-write exploit on a simulated grinding-line register.</li>
+          <li>Mapped the exploitation scenario to MITRE ATT&CK for ICS.</li>
+          <li>Delivered a full audit report with radar-chart gap analysis and a prioritized remediation roadmap.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head"><h3>Responsable administrative — événement CTF</h3><span class="tl-when">2025</span></div>
+        <div class="tl-org">Computer Science Club, FSTG Marrakech</div>
+        <p class="desc">Pilotage administratif complet d'un projet d'organisation de CTF — rédaction du cahier des charges, animation et compte-rendu des réunions (PVs), coordination entre les membres et la direction.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head"><h3>Présentatrice atelier cybersécurité</h3><span class="tl-when">2025</span></div>
+        <div class="tl-org">Computer Science Club, FSTG</div>
+        <p class="desc">Conception et animation d'un atelier d'introduction à la cybersécurité — paysage des menaces, vecteurs d'attaque (MITM, phishing, SQLi) et stratégies de défense.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head"><h3>CTF Competitor — 3 compétitions</h3><span class="tl-when">2025 – 2026</span></div>
+        <div class="tl-org">MACC CTF (SecDOJO &amp; DGSSI) · PicoCTF · ST4F1IT CTF</div>
+        <p class="desc">Participation certifiée à trois compétitions CTF nationales et internationales — cryptographie, reverse engineering, exploitation web et forensics réseau. Certificat : ST4F1IT CTF (équipe Sh4dowcrypt).</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head"><h3>Lab cybersécurité — Proxmox (Faculté)</h3><span class="tl-when">2024 – 2025</span></div>
+        <div class="tl-org">Infrastructure Faculté · FSTG Marrakech</div>
+        <p class="desc">Déploiement et gestion d'un lab cybersécurité sur cluster Proxmox — VMs isolées pour scénarios offensifs/défensifs, configuration pfSense et pratique hands-on continue.</p>
       </div>
     </div>
 
-    <div class="proj-grid reveal">
+    <div class="glance-row">
+      <div class="glance"><div class="num">3</div><div class="lab">CTFs COMPETED</div></div>
+      <div class="glance"><div class="num">12+</div><div class="lab">PROJECTS BUILT</div></div>
+      <div class="glance"><div class="num">4</div><div class="lab">CERTIFICATIONS</div></div>
+    </div>
 
-      <!-- ═══════════════════════════════════════════════════════════
-           PROJECT 01 — WAZUH SOC LAB
-           GitHub: https://github.com/C-Charif/wazuh-soc-lab
-           ═══════════════════════════════════════════════════════════ -->
-      <div class="proj-card" id="pc1">
-        <div class="proj-num">01</div>
-        <div class="proj-cat s">DEFENSE · SIEM / SOC</div>
-        <!-- ┌─────────────────────────────────────────────────────────┐
-             │  MINIATURE PROJECT 01 — WAZUH SOC LAB                  │
-             │  Pour ajouter votre image :                             │
-             │  Remplacez le contenu de .proj-thumb par :              │
-             │  <img src="img/wazuh-preview.png"                       │
-             │       style="width:100%;height:100%;object-fit:cover;   │
-             │              opacity:0.85">                             │
-             └─────────────────────────────────────────────────────────┘ -->
-        <div class="proj-thumb">
-          <div class="thumb-placeholder">
-            <div class="vis-bars" style="height:90px;position:relative;width:100%">
-              <div class="vbar" style="height:45%"></div><div class="vbar" style="height:70%"></div><div class="vbar" style="height:35%"></div><div class="vbar" style="height:85%"></div><div class="vbar" style="height:55%"></div><div class="vbar" style="height:90%"></div><div class="vbar" style="height:40%"></div><div class="vbar" style="height:65%"></div>
-              <div style="position:absolute;top:.5rem;left:.75rem;font-family:var(--mono);font-size:7px;color:var(--cyan)">ALERTS: 247 · THREATS: 12</div>
-            </div>
-          </div>
-        </div>
-        <h3>WAZUH SOC LAB — SIEM DEPLOYMENT</h3>
+    <div class="eyebrow tech-eyebrow">// red team — techniques pratiquées</div>
+    <div class="tech-grid">
+      <div class="tech-item">MAC Flooding &amp; ARP Spoofing</div>
+      <div class="tech-item">Network Recon — Nmap, Netdiscover</div>
+      <div class="tech-item">Metasploit — Android &amp; Post-Exploitation</div>
+      <div class="tech-item">Dictionary &amp; Brute Force Attacks</div>
+      <div class="tech-item">Rainbow Table Attacks</div>
+      <div class="tech-item">Phishing Simulation — Blackeye, GoPhish</div>
+      <div class="tech-item">OSINT Gathering &amp; Footprinting</div>
+      <div class="tech-item">Web Exploitation — SQLi, XSS, LFI</div>
+      <div class="tech-item">pfSense Firewall — Config &amp; Rules</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="eyebrow">02 · projects</div>
+    <h2 class="h-title">What I've Built</h2>
+    <p class="h-sub">Repositories live on my GitHub profile — exact repo links coming soon for each card below.</p>
+
+    <div class="filter-tabs" id="filterTabs">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="done">Completed</button>
+      <button data-filter="wip">In Progress</button>
+    </div>
+
+    <div class="proj-grid" id="projGrid">
+
+      <div class="proj-card" data-status="done">
+        <div class="proj-meta"><span class="proj-cat">DEFENSE · SIEM/SOC</span><span class="proj-status done">COMPLETED</span></div>
+        <div class="readout">ALERTS: 247 · THREATS: 12</div>
+        <h3>Wazuh SOC Lab — SIEM Deployment</h3>
         <p>Deployed a full Wazuh SIEM platform with custom detection rules, Kibana dashboards and real-time threat alerting on a virtualized network.</p>
-        <div class="proj-impact">↳ Detected 12 simulated intrusions in first test run</div>
-        <div class="proj-footer">
-          <div class="techs"><span class="tech">WAZUH</span><span class="tech">ELK</span><span class="tech">KIBANA</span><span class="tech">LINUX</span></div>
-          <a href="https://github.com/C-Charif/wazuh-soc-lab" target="_blank" class="gh-link">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.72.08-.72 1.2.08 1.83 1.23 1.83 1.23 1.06 1.82 2.79 1.29 3.47.99.11-.77.42-1.29.76-1.59-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013.01-.4c1.02 0 2.05.14 3.01.4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            VIEW
-          </a>
+        <div class="proj-outcome">↳ Detected 12 simulated intrusions in first test run</div>
+        <div class="proj-foot">
+          <div class="proj-stack"><span>Wazuh</span><span>ELK</span><span>Kibana</span><span>Linux</span></div>
+          <a class="proj-link" href="https://github.com/C-Charif" target="_blank" rel="noopener">View</a>
         </div>
       </div>
 
-      <!-- ═══════════════════════════════════════════════════════════
-           PROJECT 02 — RANSOMWARE ÉDUCATIF
-           GitHub: https://github.com/C-Charif/ransomware-educatif-python
-           ═══════════════════════════════════════════════════════════ -->
-      <div class="proj-card" id="pc2">
-        <div class="proj-num">02</div>
-        <div class="proj-cat s">OFFENSIVE · MALWARE ANALYSIS</div>
-        <!-- ┌─────────────────────────────────────────────────────────┐
-             │  MINIATURE PROJECT 02 — RANSOMWARE ÉDUCATIF            │
-             └─────────────────────────────────────────────────────────┘ -->
-        <div class="proj-thumb">
-          <div class="thumb-placeholder">
-            <div class="vis-terminal" style="width:100%">
-              <div class="tbar"><div class="td" style="background:#ff5f56"></div><div class="td" style="background:#ffbd2e"></div><div class="td" style="background:#27c93f"></div></div>
-              <div>$ python3 ransomware.py --target ./sandbox</div>
-              <div class="dim">[*] AES-256 key generated</div>
-              <div class="ok">[+] 342 files encrypted</div>
-              <div class="dim">[*] Ransom note deployed</div>
-              <div>[!] Key: ████████ <span style="animation:blink .9s infinite;display:inline-block">▋</span></div>
-            </div>
-          </div>
-        </div>
-        <h3>RANSOMWARE ÉDUCATIF — PYTHON</h3>
+      <div class="proj-card" data-status="done">
+        <div class="proj-meta"><span class="proj-cat">OFFENSIVE · MALWARE ANALYSIS</span><span class="proj-status done">COMPLETED</span></div>
+        <div class="readout">$ python3 ransomware.py --target ./sandbox
+[*] AES-256 key generated
+[+] 342 files encrypted</div>
+        <h3>Ransomware Éducatif — Python</h3>
         <p>Educational ransomware built in Python using AES-256 encryption to understand attack mechanics, propagation paths and how to design effective IR playbooks.</p>
-        <div class="proj-impact">↳ Documented 3 evasion techniques</div>
-        <div class="proj-footer">
-          <div class="techs"><span class="tech">PYTHON</span><span class="tech">AES-256</span><span class="tech">CRYPTOGRAPHY</span></div>
-          <a href="https://github.com/C-Charif/ransomware-educatif-python" target="_blank" class="gh-link">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.72.08-.72 1.2.08 1.83 1.23 1.83 1.23 1.06 1.82 2.79 1.29 3.47.99.11-.77.42-1.29.76-1.59-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013.01-.4c1.02 0 2.05.14 3.01.4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            VIEW
-          </a>
+        <div class="proj-outcome">↳ Documented 3 evasion techniques</div>
+        <div class="proj-foot">
+          <div class="proj-stack"><span>Python</span><span>AES-256</span><span>Cryptography</span></div>
+          <a class="proj-link" href="https://github.com/C-Charif" target="_blank" rel="noopener">View</a>
         </div>
       </div>
 
-      <!-- ═══════════════════════════════════════════════════════════
-           PROJECT 03 — ANDROID SECURITY METASPLOIT LAB
-           GitHub: https://github.com/C-Charif/android-security-metasploit-lab
-           ═══════════════════════════════════════════════════════════ -->
-      <div class="proj-card" id="pc3">
-        <div class="proj-num">03</div>
-        <div class="proj-cat s">OFFENSIVE · PENTEST</div>
-        <!-- ┌─────────────────────────────────────────────────────────┐
-             │  MINIATURE PROJECT 03 — ANDROID SECURITY / METASPLOIT  │
-             └─────────────────────────────────────────────────────────┘ -->
-        <div class="proj-thumb">
-          <div class="thumb-placeholder">
-            <div class="vis-terminal" style="width:100%">
-              <div class="tbar"><div class="td" style="background:#ff5f56"></div><div class="td" style="background:#ffbd2e"></div><div class="td" style="background:#27c93f"></div></div>
-              <div style="color:var(--pink)">msf6 &gt; use exploit/multi/handler</div>
-              <div class="dim">[*] Payload: android/meterpreter</div>
-              <div class="ok">[+] Session 1 opened</div>
-              <div style="color:var(--yellow)">[*] Device: Android 12 · ARM64</div>
-            </div>
-          </div>
-        </div>
-        <h3>ANDROID SECURITY — METASPLOIT LAB</h3>
-        <p>Practical security lab targeting Android devices using Metasploit Framework — payload generation, reverse shell, post-exploitation analysis and documentation of mitigations.</p>
-        <div class="proj-impact">↳ Full exploit chain documented with mitigations</div>
-        <div class="proj-footer">
-          <div class="techs"><span class="tech">METASPLOIT</span><span class="tech">ANDROID</span><span class="tech">KALI LINUX</span></div>
-          <a href="https://github.com/C-Charif/android-security-metasploit-lab" target="_blank" class="gh-link">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.72.08-.72 1.2.08 1.83 1.23 1.83 1.23 1.06 1.82 2.79 1.29 3.47.99.11-.77.42-1.29.76-1.59-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013.01-.4c1.02 0 2.05.14 3.01.4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            VIEW
-          </a>
+      <div class="proj-card" data-status="done">
+        <div class="proj-meta"><span class="proj-cat">OFFENSIVE · PENTEST</span><span class="proj-status done">COMPLETED</span></div>
+        <div class="readout">msf6 > use exploit/multi/handler
+[*] Payload: android/meterpreter
+[+] Session 1 opened</div>
+        <h3>Android Security — Metasploit Lab</h3>
+        <p>Practical security lab targeting Android devices using Metasploit Framework — payload generation, reverse shell, post-exploitation analysis and mitigations.</p>
+        <div class="proj-outcome">↳ Full exploit chain documented with mitigations</div>
+        <div class="proj-foot">
+          <div class="proj-stack"><span>Metasploit</span><span>Android</span><span>Kali Linux</span></div>
+          <a class="proj-link" href="https://github.com/C-Charif" target="_blank" rel="noopener">View</a>
         </div>
       </div>
 
-      <!-- ═══════════════════════════════════════════════════════════
-           PROJECT 04 — SCADA SECURITY
-           GitHub: https://github.com/C-Charif/Projet-SCADA-Securite-Reseaux-Industriels
-           ═══════════════════════════════════════════════════════════ -->
-      <div class="proj-card" id="pc4">
-        <div class="proj-num">04</div>
-        <div class="proj-cat n">INDUSTRIAL · ICS/SCADA</div>
-        <!-- ┌─────────────────────────────────────────────────────────┐
-             │  MINIATURE PROJECT 04 — SCADA SECURITY                  │
-             └─────────────────────────────────────────────────────────┘ -->
-        <div class="proj-thumb">
-          <div class="thumb-placeholder">
-            <div class="vis-map" style="height:90px;width:100%">
-              <div class="mpt" style="top:30%;left:20%;background:var(--pink);box-shadow:0 0 8px var(--pink)"></div>
-              <div class="mpt" style="top:55%;left:60%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)"></div>
-              <div class="mpt" style="top:20%;left:75%;background:var(--yellow);box-shadow:0 0 8px var(--yellow)"></div>
-              <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 14px,rgba(0,210,255,.03) 14px,rgba(0,210,255,.03) 15px),repeating-linear-gradient(90deg,transparent,transparent 14px,rgba(0,210,255,.03) 14px,rgba(0,210,255,.03) 15px)"></div>
-              <div style="position:absolute;bottom:.4rem;left:.5rem;font-family:var(--mono);font-size:7px;color:var(--text-muted)">SCADA NETWORK MAP · 3 ZONES</div>
-            </div>
-          </div>
-        </div>
-        <h3>SCADA SECURITY — RÉSEAUX INDUSTRIELS</h3>
-        <p>Deep-dive research on industrial control system vulnerabilities — threat modeling, attack simulation and security recommendations for critical infrastructure environments.</p>
-        <div class="proj-impact">↳ Simple  Simulation of an industrial environment </div>
-        <div class="proj-footer">
-          <div class="techs"><span class="tech">SCADA</span><span class="tech">ICS</span><span class="tech">THREAT MODELING</span></div>
-          <a href="https://github.com/C-Charif/Projet-SCADA-Securite-Reseaux-Industriels" target="_blank" class="gh-link">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.72.08-.72 1.2.08 1.83 1.23 1.83 1.23 1.06 1.82 2.79 1.29 3.47.99.11-.77.42-1.29.76-1.59-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013.01-.4c1.02 0 2.05.14 3.01.4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            VIEW
-          </a>
+      <div class="proj-card" data-status="done">
+        <div class="proj-meta"><span class="proj-cat">INDUSTRIAL · ICS/SCADA</span><span class="proj-status done">COMPLETED</span></div>
+        <div class="readout">SCADA NETWORK MAP · 3 ZONES</div>
+        <h3>SCADA Security — Réseaux Industriels</h3>
+        <p>Deep-dive research on industrial control system vulnerabilities — threat modeling, attack simulation and security recommendations for critical infrastructure.</p>
+        <div class="proj-outcome">↳ Simulation of an industrial environment</div>
+        <div class="proj-foot">
+          <div class="proj-stack"><span>SCADA</span><span>ICS</span><span>Threat Modeling</span></div>
+          <a class="proj-link" href="https://github.com/C-Charif" target="_blank" rel="noopener">View</a>
         </div>
       </div>
 
-      <!-- ═══════════════════════════════════════════════════════════
-           PROJECT 05 — WINDOWS SERVER ADMINISTRATION
-           GitHub: https://github.com/C-Charif/Windows-Server-2019-Administration-Project
-           ═══════════════════════════════════════════════════════════ -->
-      <div class="proj-card" id="pc5">
-        <div class="proj-num">05</div>
-        <div class="proj-cat n">NETWORK · SYSADMIN</div>
-        <!-- ┌─────────────────────────────────────────────────────────┐
-             │  MINIATURE PROJECT 05 — WINDOWS SERVER ADMINISTRATION   │
-             └─────────────────────────────────────────────────────────┘ -->
-        <div class="proj-thumb">
-          <div class="thumb-placeholder" style="padding:.5rem;width:100%">
-            <div style="width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5px">
-              <div style="border:1px solid rgba(245,158,11,.2);padding:5px;border-radius:2px">
-                <div style="font-family:var(--mono);font-size:6px;color:var(--yellow);margin-bottom:3px">WINDOWS SERVER 2019</div>
-                <div style="font-size:6px;color:var(--green)">✓ Active Directory</div>
-                <div style="font-size:6px;color:var(--green)">✓ DNS / DHCP</div>
-                <div style="font-size:6px;color:var(--green)">✓ GPO Policies</div>
-              </div>
-              <div style="border:1px solid rgba(245,158,11,.2);padding:5px;border-radius:2px">
-                <div style="font-family:var(--mono);font-size:6px;color:var(--yellow);margin-bottom:3px">UBUNTU SERVER</div>
-                <div style="font-size:6px;color:var(--green)">✓ Apache2</div>
-                <div style="font-size:6px;color:var(--green)">✓ Firewall (UFW)</div>
-                <div style="font-size:6px;color:var(--green)">✓ SSH Hardening</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <h3>WINDOWS SERVER 2019 — NETWORK ADMIN</h3>
-        <p>Corporate network design on Windows Server 2019 and Ubuntu — Active Directory, DNS, DHCP, Administration full documentation.</p>
-        <div class="proj-impact">↳ Full  Administration </div>
-        <div class="proj-footer">
-          <div class="techs"><span class="tech">WIN SERVER</span><span class="tech">UBUNTU</span><span class="tech">ACTIVE DIR</span><span class="tech">GPO</span></div>
-          <a href="https://github.com/C-Charif/Windows-Server-2019-Administration-Project" target="_blank" class="gh-link">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.72.08-.72 1.2.08 1.83 1.23 1.83 1.23 1.06 1.82 2.79 1.29 3.47.99.11-.77.42-1.29.76-1.59-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013.01-.4c1.02 0 2.05.14 3.01.4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            VIEW
-          </a>
+      <div class="proj-card" data-status="done">
+        <div class="proj-meta"><span class="proj-cat">NETWORK · SYSADMIN</span><span class="proj-status done">COMPLETED</span></div>
+        <div class="readout">WINDOWS SERVER 2019
+✓ Active Directory · DNS/DHCP · GPO
+UBUNTU SERVER
+✓ Apache2 · UFW · SSH Hardening</div>
+        <h3>Windows Server 2019 — Network Admin</h3>
+        <p>Corporate network design on Windows Server 2019 and Ubuntu — Active Directory, DNS, DHCP, full administration documentation.</p>
+        <div class="proj-outcome">↳ Full administration</div>
+        <div class="proj-foot">
+          <div class="proj-stack"><span>Win Server</span><span>Ubuntu</span><span>Active Dir</span><span>GPO</span></div>
+          <a class="proj-link" href="https://github.com/C-Charif" target="_blank" rel="noopener">View</a>
         </div>
       </div>
 
-      <!-- ═══════════════════════════════════════════════════════════
-           PROJECT 06 — CANCER CLASSIFICATION ML
-           (Pas de lien GitHub fourni — projet académique)
-           ═══════════════════════════════════════════════════════════ -->
-      <div class="proj-card" id="pc6">
-        <div class="proj-num">06</div>
-        <div class="proj-cat a">AI · MACHINE LEARNING</div>
-        <!-- ┌─────────────────────────────────────────────────────────┐
-             │  MINIATURE PROJECT 06 — CANCER CLASSIFICATION ML       │
-             └─────────────────────────────────────────────────────────┘ -->
-        <div class="proj-thumb">
-          <div class="thumb-placeholder" style="padding:.6rem .75rem;flex-direction:column;align-items:flex-start;justify-content:center;width:100%">
-            <div style="font-family:var(--mono);font-size:8px;color:var(--pink);margin-bottom:.3rem">MODEL ACCURACY</div>
-            <div style="font-family:var(--mono);font-size:1.6rem;font-weight:700;color:var(--pink);margin-bottom:.3rem">94.2%</div>
-            <div class="vis-bars" style="height:35px;padding:0;justify-content:flex-start;gap:3px;width:100%">
-              <div class="vbar" style="height:70%;background:linear-gradient(to top,var(--pink),var(--violet))"></div>
-              <div class="vbar" style="height:85%;background:linear-gradient(to top,var(--pink),var(--violet))"></div>
-              <div class="vbar" style="height:60%;background:linear-gradient(to top,var(--pink),var(--violet))"></div>
-              <div class="vbar" style="height:94%;background:linear-gradient(to top,var(--pink),var(--violet))"></div>
-              <div class="vbar" style="height:78%;background:linear-gradient(to top,var(--pink),var(--violet))"></div>
-            </div>
-          </div>
-        </div>
-        <h3>CANCER CLASSIFICATION — ML</h3>
-        <p>Machine learning pipeline for medical data classification using Python. Built with Agile Scrum methodology, UML modeling and a React frontend dashboard.</p>
-        <div class="proj-impact">↳ 94.2% accuracy on validation dataset</div>
-        <div class="proj-footer">
-          <div class="techs"><span class="tech">PYTHON</span><span class="tech">SCIKIT-LEARN</span><span class="tech">REACT</span><span class="tech">SCRUM</span></div>
+      <div class="proj-card" data-status="done">
+        <div class="proj-meta"><span class="proj-cat">AI · MACHINE LEARNING</span><span class="proj-status done">COMPLETED</span></div>
+        <div class="readout">MODEL ACCURACY: 94.2%</div>
+        <h3>Cancer Classification — ML</h3>
+        <p>Machine learning pipeline for medical data classification using Python. Built with Agile Scrum methodology, UML modeling and a React dashboard.</p>
+        <div class="proj-outcome">↳ 94.2% accuracy on validation dataset</div>
+        <div class="proj-foot">
+          <div class="proj-stack"><span>Python</span><span>Scikit-learn</span><span>React</span><span>Scrum</span></div>
+          <a class="proj-link" href="https://github.com/C-Charif" target="_blank" rel="noopener">View</a>
         </div>
       </div>
 
-      <!-- ═══════════════════════════════════════════════════════════
-           PROJECT 07 — WORDPRESS E-COMMERCE
-           GitHub: https://github.com/C-Charif/WordPress_E-commerce_webSite
-           ═══════════════════════════════════════════════════════════ -->
-      <div class="proj-card" id="pc7">
-        <div class="proj-num">07</div>
-        <div class="proj-cat d">WEB · E-COMMERCE</div>
-        <!-- ┌─────────────────────────────────────────────────────────┐
-             │  MINIATURE PROJECT 07 — WORDPRESS E-COMMERCE           │
-             └─────────────────────────────────────────────────────────┘ -->
-        <div class="proj-thumb">
-          <div class="thumb-placeholder" style="padding:.5rem;flex-direction:column;align-items:flex-start;justify-content:center;width:100%;gap:4px">
-            <div style="font-family:var(--mono);font-size:7px;color:var(--violet);margin-bottom:3px">WORDPRESS · WOOCOMMERCE</div>
-            <div style="width:100%;height:12px;background:rgba(139,92,246,.15);border-radius:2px;display:flex;align-items:center;padding:0 6px">
-              <div style="font-family:var(--mono);font-size:6px;color:var(--violet)">HOME · SHOP · CART · CHECKOUT</div>
-            </div>
-            <div style="display:flex;gap:4px;width:100%">
-              <div style="flex:1;height:24px;border:1px solid rgba(139,92,246,.2);border-radius:2px;display:flex;align-items:center;justify-content:center"><div style="font-family:var(--mono);font-size:5px;color:var(--violet)">PRODUCT</div></div>
-              <div style="flex:1;height:24px;border:1px solid rgba(139,92,246,.2);border-radius:2px;display:flex;align-items:center;justify-content:center"><div style="font-family:var(--mono);font-size:5px;color:var(--violet)">PRODUCT</div></div>
-              <div style="flex:1;height:24px;border:1px solid rgba(139,92,246,.2);border-radius:2px;display:flex;align-items:center;justify-content:center"><div style="font-family:var(--mono);font-size:5px;color:var(--violet)">PRODUCT</div></div>
-            </div>
-            <div style="font-size:6px;color:var(--green)">✓ Responsive · SEO · Payments</div>
-          </div>
-        </div>
-        <h3>WORDPRESS E-COMMERCE WEBSITE</h3>
-        <p>Full e-commerce website built on WordPress with WooCommerce — product management, payment integration.</p>
-        <div class="proj-impact">↳ Full product catalog + payment gateway integrated</div>
-        <div class="proj-footer">
-          <div class="techs"><span class="tech">WORDPRESS</span><span class="tech">WOOCOMMERCE</span><span class="tech">PHP</span><span class="tech">CSS</span></div>
-          <a href="https://github.com/C-Charif/WordPress_E-commerce_webSite" target="_blank" class="gh-link">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.72.08-.72 1.2.08 1.83 1.23 1.83 1.23 1.06 1.82 2.79 1.29 3.47.99.11-.77.42-1.29.76-1.59-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013.01-.4c1.02 0 2.05.14 3.01.4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            VIEW
-          </a>
+      <div class="proj-card" data-status="done">
+        <div class="proj-meta"><span class="proj-cat">WEB · E-COMMERCE</span><span class="proj-status done">COMPLETED</span></div>
+        <div class="readout">WORDPRESS · WOOCOMMERCE
+HOME · SHOP · CART · CHECKOUT
+✓ Responsive · SEO · Payments</div>
+        <h3>WordPress E-Commerce Website</h3>
+        <p>Full e-commerce website built on WordPress with WooCommerce — product management and payment integration.</p>
+        <div class="proj-outcome">↳ Full product catalog + payment gateway integrated</div>
+        <div class="proj-foot">
+          <div class="proj-stack"><span>WordPress</span><span>WooCommerce</span><span>PHP</span><span>CSS</span></div>
+          <a class="proj-link" href="https://github.com/C-Charif" target="_blank" rel="noopener">View</a>
         </div>
       </div>
 
-      <!-- ═══════════════════════════════════════════════════════════
-           PROJECT 08 — SNAKE GAME PYTHON
-           GitHub: https://github.com/C-Charif/snake-game-python
-           ═══════════════════════════════════════════════════════════ -->
-      <div class="proj-card" id="pc8">
-        <div class="proj-num">08</div>
-        <div class="proj-cat d">DEV · PYTHON GAME</div>
-        <!-- ┌─────────────────────────────────────────────────────────┐
-             │  MINIATURE PROJECT 08 — SNAKE GAME PYTHON               │
-             └─────────────────────────────────────────────────────────┘ -->
-        <div class="proj-thumb">
-          <div class="thumb-placeholder" style="width:100%;height:100%;position:relative">
-            <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 8px,rgba(139,92,246,.05) 8px,rgba(139,92,246,.05) 9px),repeating-linear-gradient(90deg,transparent,transparent 8px,rgba(139,92,246,.05) 8px,rgba(139,92,246,.05) 9px)"></div>
-            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center">
-              <div style="font-size:1.5rem">🐍</div>
-              <div style="font-family:var(--mono);font-size:7px;color:var(--violet);margin-top:4px">SNAKE · Turtle</div>
-              <div style="font-family:var(--mono);font-size:7px;color:var(--green)">SCORE: 042</div>
-            </div>
-          </div>
-        </div>
-        <h3>SNAKE GAME — PYTHON /  Turtle</h3>
-        <p>Classic Snake game implemented in Python using the  Turtle Graphics — smooth controls, score tracking, collision detection and progressive difficulty.</p>
-        <div class="proj-impact">↳ Clean OOP architecture ·  Turtle graphics</div>
-        <div class="proj-footer">
-          <div class="techs"><span class="tech">PYTHON</span><span class="tech"> Turtle</span><span class="tech">OOP</span></div>
-          <a href="https://github.com/C-Charif/snake-game-python" target="_blank" class="gh-link">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.72.08-.72 1.2.08 1.83 1.23 1.83 1.23 1.06 1.82 2.79 1.29 3.47.99.11-.77.42-1.29.76-1.59-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013.01-.4c1.02 0 2.05.14 3.01.4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            VIEW
-          </a>
+      <div class="proj-card" data-status="done">
+        <div class="proj-meta"><span class="proj-cat">DEV · PYTHON GAME</span><span class="proj-status done">COMPLETED</span></div>
+        <div class="readout">🐍 SNAKE · Turtle
+SCORE: 042</div>
+        <h3>Snake Game — Python / Turtle</h3>
+        <p>Classic Snake game implemented in Python using Turtle Graphics — smooth controls, score tracking, collision detection and progressive difficulty.</p>
+        <div class="proj-outcome">↳ Clean OOP architecture · Turtle graphics</div>
+        <div class="proj-foot">
+          <div class="proj-stack"><span>Python</span><span>Turtle</span><span>OOP</span></div>
+          <a class="proj-link" href="https://github.com/C-Charif" target="_blank" rel="noopener">View</a>
         </div>
       </div>
 
-      <!-- ═══════════════════════════════════════════════════════════
-           PROJECT 09 — RENTAL APP CI/CD [IN PROGRESS]
-           (Pas encore de lien GitHub — en cours de réalisation)
-           ═══════════════════════════════════════════════════════════ -->
-      <div class="proj-card" id="pc9" style="border-color:rgba(249,115,22,.15)">
-        <div class="proj-num">09</div>
-        <div class="wip-badge"><span class="wip-dot"></span> IN PROGRESS</div>
-        <div class="proj-cat d">DEVOPS · WEB</div>
-        <!-- ┌─────────────────────────────────────────────────────────┐
-             │  MINIATURE PROJECT 09 — RENTAL APP CI/CD               │
-             └─────────────────────────────────────────────────────────┘ -->
-        <div class="proj-thumb">
-          <div class="thumb-placeholder" style="width:100%">
-            <div class="vis-pipeline" style="width:100%">
-              <div class="pip-row"><div class="pip-dot" style="background:var(--green)"></div><div class="pip-label">build · compile</div><div class="pip-status" style="color:var(--green)">PASSED ✓</div></div>
-              <div class="pip-row"><div class="pip-dot" style="background:var(--green)"></div><div class="pip-label">test · coverage 87%</div><div class="pip-status" style="color:var(--green)">PASSED ✓</div></div>
-              <div class="pip-row"><div class="pip-dot" style="background:var(--orange);animation:blink 1s infinite"></div><div class="pip-label">docker · containerize</div><div class="pip-status" style="color:var(--orange)">WIP…</div></div>
-              <div class="pip-row"><div class="pip-dot" style="background:rgba(255,255,255,.15)"></div><div class="pip-label">deploy · production</div><div class="pip-status" style="color:var(--text-muted)">PENDING</div></div>
-            </div>
-          </div>
-        </div>
-        <h3>RENTAL APP — CI/CD PIPELINE</h3>
-        <p>Airbnb-style property rental platform with a complete GitLab CI/CD pipeline, Docker containerization and automated deployments. Currently in active development.</p>
-        <div class="proj-impact" style="color:var(--orange);background:rgba(249,115,22,.08);border-color:rgba(249,115,22,.2)">⚙ En cours — 87% test coverage target</div>
-        <div class="proj-footer">
-          <div class="techs"><span class="tech">GITLAB CI</span><span class="tech">DOCKER</span><span class="tech">LARAVEL</span></div>
-          <span style="font-family:var(--mono);font-size:8px;color:rgba(249,115,22,.6);letter-spacing:0.05em">COMING SOON</span>
-        </div>
-      </div>
-
-      <!-- ═══════════════════════════════════════════════════════════
-           PROJECT 10 — PROXMOX CYBERSECURITY LAB [IN PROGRESS]
-           (Pas encore de lien GitHub — en cours de réalisation)
-           ═══════════════════════════════════════════════════════════ -->
-      <div class="proj-card" id="pc10" style="border-color:rgba(249,115,22,.15)">
-        <div class="proj-num">10</div>
-        <div class="wip-badge"><span class="wip-dot"></span> IN PROGRESS</div>
-        <div class="proj-cat n">INFRASTRUCTURE · VIRT</div>
-        <!-- ┌─────────────────────────────────────────────────────────┐
-             │  MINIATURE PROJECT 10 — PROXMOX LAB                    │
-             └─────────────────────────────────────────────────────────┘ -->
-        <div class="proj-thumb">
-          <div class="thumb-placeholder" style="padding:.6rem .75rem;flex-direction:column;align-items:flex-start;width:100%">
-            <div style="font-family:var(--mono);font-size:7px;color:var(--yellow);margin-bottom:5px">PROXMOX CLUSTER · 3 NODES</div>
-            <div style="display:flex;gap:4px;margin-bottom:5px;width:100%">
-              <div style="flex:1;border:1px solid rgba(245,158,11,.25);padding:4px;text-align:center;border-radius:2px"><div style="font-family:var(--mono);font-size:6px;color:var(--yellow)">NODE-01</div><div style="font-size:6px;color:var(--green);margin-top:2px">● ONLINE</div></div>
-              <div style="flex:1;border:1px solid rgba(245,158,11,.25);padding:4px;text-align:center;border-radius:2px"><div style="font-family:var(--mono);font-size:6px;color:var(--yellow)">NODE-02</div><div style="font-size:6px;color:var(--green);margin-top:2px">● ONLINE</div></div>
-              <div style="flex:1;border:1px solid rgba(245,158,11,.25);padding:4px;text-align:center;border-radius:2px"><div style="font-family:var(--mono);font-size:6px;color:var(--yellow)">NODE-03</div><div style="font-size:6px;color:var(--orange);margin-top:2px">◐ WIP</div></div>
-            </div>
-            <div style="font-size:6px;color:var(--text-muted)">8 VMs · pfSense · HA · Snapshots</div>
-          </div>
-        </div>
-        <h3>PROXMOX CYBERSECURITY LAB — FSTG</h3>
-        <p>Déploiement d'un lab cybersécurité sur le cluster Proxmox de la faculté — VMs isolées Kali Linux, pfSense, HA et snapshots automatiques pour scénarios offensifs/défensifs.</p>
-        <div class="proj-impact" style="color:var(--orange);background:rgba(249,115,22,.08);border-color:rgba(249,115,22,.2)">⚙ En cours — pfSense + 8 VMs configurées</div>
-        <div class="proj-footer">
-          <div class="techs"><span class="tech">PROXMOX</span><span class="tech">PFSENSE</span><span class="tech">KVM</span><span class="tech">HA</span></div>
-          <span style="font-family:var(--mono);font-size:8px;color:rgba(249,115,22,.6);letter-spacing:0.05em">COMING SOON</span>
-        </div>
-      </div>
-
-      <!-- ═══════════════════════════════════════════════════════════
-           PROJECT 11 — AI ATTENDANCE FACE RECOGNITION [IN PROGRESS]
-           (Pas encore de lien GitHub — en cours de réalisation)
-           ═══════════════════════════════════════════════════════════ -->
-      <div class="proj-card" id="pc11" style="border-color:rgba(249,115,22,.15)">
-        <div class="proj-num">11</div>
-        <div class="wip-badge"><span class="wip-dot"></span> IN PROGRESS</div>
-        <div class="proj-cat a">AI · COMPUTER VISION</div>
-        <!-- ┌─────────────────────────────────────────────────────────┐
-             │  MINIATURE PROJECT 11 — AI FACE ATTENDANCE             │
-             └─────────────────────────────────────────────────────────┘ -->
-        <div class="proj-thumb">
-          <div class="thumb-placeholder" style="gap:12px;padding:.6rem">
-            <div style="width:48px;height:48px;border-radius:50%;border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center;position:relative">
-              <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet))"></div>
-              <div style="position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(0,210,255,.2);animation:pulse-green 2s infinite"></div>
-            </div>
-            <div>
-              <div style="font-family:var(--mono);font-size:8px;color:var(--green)">FACE DETECTED ✓</div>
-              <div style="font-family:var(--mono);font-size:7px;color:var(--text-muted);margin-top:2px">CONFIDENCE: 98.7%</div>
-              <div style="font-family:var(--mono);font-size:7px;color:var(--orange);margin-top:2px">⚙ IN DEVELOPMENT</div>
-            </div>
-          </div>
-        </div>
-        <h3>AI ATTENDANCE — FACE RECOGNITION</h3>
-        <p>Web &amp; mobile student attendance system using computer vision and facial recognition for automated presence logging. Currently in active development.</p>
-        <div class="proj-impact" style="color:var(--orange);background:rgba(249,115,22,.08);border-color:rgba(249,115,22,.2)">⚙ En cours — 98.7% accuracy cible</div>
-        <div class="proj-footer">
-          <div class="techs"><span class="tech">PYTHON</span><span class="tech">OPENCV</span><span class="tech">MOBILE</span><span class="tech">WEB</span></div>
-          <span style="font-family:var(--mono);font-size:8px;color:rgba(249,115,22,.6);letter-spacing:0.05em">COMING SOON</span>
-        </div>
-      </div>
-
-      <!-- ═══════════════════════════════════════════════════════════
-           PROJECT 12 — RESTAURANT MANAGEMENT ANDROID
-           (Pas de lien GitHub fourni — projet académique)
-           ═══════════════════════════════════════════════════════════ -->
-      <div class="proj-card" id="pc12">
-        <div class="proj-num">12</div>
-        <div class="proj-cat d">MOBILE · ANDROID</div>
-        <!-- ┌─────────────────────────────────────────────────────────┐
-             │  MINIATURE PROJECT 12 — RESTAURANT MANAGEMENT ANDROID  │
-             └─────────────────────────────────────────────────────────┘ -->
-        <div class="proj-thumb">
-          <div class="thumb-placeholder" style="padding:.6rem .75rem;flex-direction:column;align-items:flex-start;width:100%;gap:5px">
-            <div style="height:6px;background:rgba(139,92,246,.3);border-radius:2px;width:60%"></div>
-            <div style="flex:1;border:1px solid rgba(139,92,246,.2);border-radius:2px;padding:5px;width:100%">
-              <div style="font-family:var(--mono);font-size:6px;color:var(--violet);margin-bottom:3px">RESTAURANT MANAGER</div>
-              <div style="display:flex;flex-direction:column;gap:2px">
-                <div style="height:4px;background:rgba(139,92,246,.2);border-radius:1px;width:80%"></div>
-                <div style="height:4px;background:rgba(139,92,246,.2);border-radius:1px;width:55%"></div>
-              </div>
-            </div>
-            <div style="display:flex;gap:4px;width:100%">
-              <div style="flex:1;height:16px;border:1px solid rgba(139,92,246,.25);border-radius:2px;display:flex;align-items:center;justify-content:center"><div style="font-family:var(--mono);font-size:5px;color:var(--violet)">ORDERS</div></div>
-              <div style="flex:1;height:16px;border:1px solid rgba(139,92,246,.25);border-radius:2px;display:flex;align-items:center;justify-content:center"><div style="font-family:var(--mono);font-size:5px;color:var(--violet)">TABLES</div></div>
-              <div style="flex:1;height:16px;border:1px solid rgba(139,92,246,.25);border-radius:2px;display:flex;align-items:center;justify-content:center"><div style="font-family:var(--mono);font-size:5px;color:var(--violet)">STOCK</div></div>
-            </div>
-          </div>
-        </div>
-        <h3>RESTAURANT MANAGEMENT — ANDROID</h3>
+      <div class="proj-card" data-status="done">
+        <div class="proj-meta"><span class="proj-cat">MOBILE · ANDROID</span><span class="proj-status done">COMPLETED</span></div>
+        <div class="readout">RESTAURANT MANAGER
+ORDERS · TABLES · STOCK</div>
+        <h3>Restaurant Management — Android</h3>
         <p>Full Android application for restaurant operations — order management, table tracking, inventory and staff scheduling, backed by Firebase real-time database.</p>
-        <div class="proj-impact">↳ Real-time sync across 5+ staff devices</div>
-        <div class="proj-footer">
-          <div class="techs"><span class="tech">JAVA</span><span class="tech">ANDROID</span><span class="tech">FIREBASE</span></div>
+        <div class="proj-outcome">↳ Real-time sync across 5+ staff devices</div>
+        <div class="proj-foot">
+          <div class="proj-stack"><span>Java</span><span>Android</span><span>Firebase</span></div>
+          <a class="proj-link" href="https://github.com/C-Charif" target="_blank" rel="noopener">View</a>
         </div>
       </div>
 
-    </div><!-- /proj-grid -->
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section class="sec" id="experience">
-  <div class="inner">
-    <div class="sec-tag">03 · EXPERIENCE</div>
-    <h2 class="sec-title reveal">My <em>Journey</em></h2>
-    <div class="exp-layout">
-      <div class="reveal">
-        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.25em;color:var(--cyan);margin-bottom:1.75rem">// EXPERIENCE & ACTIVITIES</div>
-        <div class="timeline">
-          <div class="tl-item">
-            <div class="tl-dot"></div>
-            <div class="tl-date">2025 · CSC CLUB — FSTG MARRAKECH</div>
-            <div class="tl-role">RESPONSABLE ADMINISTRATIVE — ÉVÉNEMENT CTF</div>
-            <div class="tl-org">Computer Science Club, FSTG Marrakech</div>
-            <div class="tl-desc">Pilotage administratif complet d'un projet d'organisation de CTF — rédaction du <strong style="color:var(--text)">cahier des charges</strong>, animation et compte-rendu des <strong style="color:var(--text)">réunions (PVs)</strong>, coordination entre les membres et la direction.</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-dot"></div>
-            <div class="tl-date">2025 · CSC CLUB — FSTG MARRAKECH</div>
-            <div class="tl-role">PRÉSENTATRICE ATELIER CYBERSÉCURITÉ</div>
-            <div class="tl-org">Computer Science Club, FSTG</div>
-            <div class="tl-desc">Conception et animation d'un atelier d'introduction à la cybersécurité — paysage des menaces, vecteurs d'attaque (MITM, phishing, SQLi) et stratégies de défense.</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-dot"></div>
-            <div class="tl-date">2025–2026 · COMPÉTITIONS OFFICIELLES</div>
-            <div class="tl-role">CTF COMPETITOR — 3 COMPÉTITIONS</div>
-            <div class="tl-org">MACC CTF (SecDOJO &amp; DGSSI) · PicoCTF · ST4F1IT CTF</div>
-            <div class="tl-desc">Participation certifiée à trois compétitions CTF nationales et internationales — cryptographie, reverse engineering, exploitation web et forensics réseau. <strong style="color:var(--cyan)">Certificat : ST4F1IT CTF (Sh4dowcrypt).</strong></div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-dot"></div>
-            <div class="tl-date">2024–2025 · FSTG MARRAKECH</div>
-            <div class="tl-role">LAB CYBERSÉCURITÉ — PROXMOX (FACULTÉ)</div>
-            <div class="tl-org">Infrastructure Faculté · FSTG Marrakech</div>
-            <div class="tl-desc">Déploiement et gestion d'un lab cybersécurité sur cluster Proxmox — VMs isolées pour scénarios offensifs/défensifs, configuration pfSense et pratique hands-on continue.</div>
-          </div>
+      <div class="proj-card" data-status="wip">
+        <div class="proj-meta"><span class="proj-cat">DEVOPS · WEB</span><span class="proj-status wip">IN PROGRESS</span></div>
+        <div class="readout">build · compile     PASSED ✓
+test · coverage 87% PASSED ✓
+docker · containerize WIP…
+deploy · production  PENDING</div>
+        <h3>Rental App — CI/CD Pipeline</h3>
+        <p>Airbnb-style property rental platform with a complete GitLab CI/CD pipeline, Docker containerization and automated deployments.</p>
+        <div class="proj-outcome">⚙ En cours — 87% test coverage target</div>
+        <div class="proj-foot">
+          <div class="proj-stack"><span>GitLab CI</span><span>Docker</span><span>Laravel</span></div>
+          <span class="proj-link soon">Coming soon</span>
         </div>
       </div>
 
-      <div class="reveal" style="transition-delay:.18s">
-        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.25em;color:var(--violet);margin-bottom:1.75rem">// AT A GLANCE</div>
-        <div class="stats-grid">
-          <div class="stat-card"><div class="stat-num">3</div><div class="stat-lbl">CTFs COMPETED</div></div>
-
-          <div class="stat-card"><div class="stat-num">12+</div><div class="stat-lbl">PROJECTS BUILT</div></div>
-          <div class="stat-card"><div class="stat-num">4</div><div class="stat-lbl">CERTIFICATIONS</div></div>
+      <div class="proj-card" data-status="wip">
+        <div class="proj-meta"><span class="proj-cat">INFRASTRUCTURE · VIRT</span><span class="proj-status wip">IN PROGRESS</span></div>
+        <div class="readout">PROXMOX CLUSTER · 3 NODES
+NODE-01 ● ONLINE  NODE-02 ● ONLINE  NODE-03 ◐ WIP
+8 VMs · pfSense · HA · Snapshots</div>
+        <h3>Proxmox Cybersecurity Lab — FSTG</h3>
+        <p>Déploiement d'un lab cybersécurité sur le cluster Proxmox de la faculté — VMs isolées Kali Linux, pfSense, HA et snapshots automatiques pour scénarios offensifs/défensifs.</p>
+        <div class="proj-outcome">⚙ En cours — pfSense + 8 VMs configurées</div>
+        <div class="proj-foot">
+          <div class="proj-stack"><span>Proxmox</span><span>pfSense</span><span>KVM</span><span>HA</span></div>
+          <span class="proj-link soon">Coming soon</span>
         </div>
+      </div>
 
-        <div class="lab-block">
-          <div class="lab-title">// RED TEAM — TECHNIQUES PRATIQUÉES</div>
-          <div class="lab-item">MAC Flooding &amp; ARP Spoofing</div>
-          <div class="lab-item">Network Reconnaissance (Nmap, Netdiscover)</div>
-          <div class="lab-item">Metasploit — Android &amp; Post-Exploitation</div>
-          <div class="lab-item">Dictionary &amp; Brute Force Attacks</div>
-          <div class="lab-item">Rainbow Table Attacks</div>
-          <div class="lab-item">Phishing Simulation (Blackeye, GoPhish)</div>
-          <div class="lab-item">OSINT Gathering &amp; Footprinting</div>
-          <div class="lab-item">Web Exploitation (SQLi, XSS, LFI)</div>
-          <div class="lab-item">pfSense Firewall — Configuration &amp; Règles</div>
+      <div class="proj-card" data-status="wip">
+        <div class="proj-meta"><span class="proj-cat">AI · COMPUTER VISION</span><span class="proj-status wip">IN PROGRESS</span></div>
+        <div class="readout">FACE DETECTED ✓
+CONFIDENCE: 98.7%</div>
+        <h3>AI Attendance — Face Recognition</h3>
+        <p>Web &amp; mobile student attendance system using computer vision and facial recognition for automated presence logging.</p>
+        <div class="proj-outcome">⚙ En cours — 98.7% accuracy cible</div>
+        <div class="proj-foot">
+          <div class="proj-stack"><span>Python</span><span>OpenCV</span><span>Mobile</span><span>Web</span></div>
+          <span class="proj-link soon">Coming soon</span>
         </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="eyebrow">certifications</div>
+    <h2 class="h-title">Certifications</h2>
+    <p class="h-sub">Formal credentials earned alongside coursework.</p>
+    <div class="cert-grid">
+      <div class="cert"><span class="ic">🛡️</span><div><div class="name">Introduction to Cybersecurity</div><div class="issuer">Cisco Networking Academy</div></div></div>
+      <div class="cert"><span class="ic">⚔️</span><div><div class="name">Ethical Hacker</div><div class="issuer">Cisco Networking Academy</div></div></div>
+      <div class="cert"><span class="ic">🔐</span><div><div class="name">Critical Infrastructure Protection</div><div class="issuer">OPSWAT Academy</div></div></div>
+      <div class="cert"><span class="ic">🌐</span><div><div class="name">CC — Intro to Cybersecurity</div><div class="issuer">ISC²</div></div></div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-bottom:60px;">
+    <div class="eyebrow">04 · contact</div>
+    <div class="contact-card">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <h2>Let's Connect</h2>
+      <p>À la recherche d'opportunités en cybersécurité — Pentest, SOC, Sécurité réseau, OT/ICS. Motivée, rigoureuse et prête à contribuer dès le premier jour.</p>
+      <span class="tagline">DISPONIBLE — MAROC / REMOTE</span>
+
+      <div class="contact-grid2">
+        <a class="c-item" href="mailto:c.charif1407@uca.ac.ma">
+          <div class="ic">📧</div><div class="k">EMAIL</div><div class="v">c.charif1407@uca.ac.ma</div>
+        </a>
+        <a class="c-item" href="https://www.linkedin.com/in/charif-chaima-28552434b" target="_blank" rel="noopener">
+          <div class="ic">💼</div><div class="k">LINKEDIN</div><div class="v">charif-chaima-28552434b</div>
+        </a>
+        <a class="c-item" href="https://github.com/C-Charif" target="_blank" rel="noopener">
+          <div class="ic">🖥️</div><div class="k">GITHUB</div><div class="v">github.com/C-Charif</div>
+        </a>
+        <a class="c-item" href="tel:+212637620992">
+          <div class="ic">📱</div><div class="k">PHONE</div><div class="v">+212 637 620 992</div>
+        </a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- CONTACT -->
-<section class="sec" id="contact">
-  <div class="inner" style="text-align:center">
-    <div class="sec-tag" style="justify-content:center">04 · CONTACT</div>
-    <h2 class="sec-title reveal" style="margin-bottom:1rem">Let's <em>Connect</em></h2>
-    <p class="contact-tagline reveal">
-      À la recherche d'un stage PFA en cybersécurité — Pentest, SOC, Sécurité réseau.<br>
-      Motivée, rigoureuse et prête à contribuer dès le premier jour.
-    </p>
-    <div class="contact-cards reveal">
-      <a href="mailto:c.charif1407@uca.ac.ma" class="contact-card">
-        <div class="cc-icon">📧</div>
-        <div class="cc-label">EMAIL</div>
-        <div class="cc-val">c.charif1407@uca.ac.ma</div>
-      </a>
-      <a href="https://www.linkedin.com/in/charif-chaima-28552434b/" target="_blank" class="contact-card">
-        <div class="cc-icon">💼</div>
-        <div class="cc-label">LINKEDIN</div>
-        <div class="cc-val">charif-chaima-28552434b</div>
-      </a>
-      <a href="https://github.com/C-Charif" target="_blank" class="contact-card">
-        <div class="cc-icon">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="rgba(200,220,255,.6)"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.72.08-.72 1.2.08 1.83 1.23 1.83 1.23 1.06 1.82 2.79 1.29 3.47.99.11-.77.42-1.29.76-1.59-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013.01-.4c1.02 0 2.05.14 3.01.4 2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        </div>
-        <div class="cc-label">GITHUB</div>
-        <div class="cc-val">github.com/C-Charif</div>
-      </a>
-    </div>
-    <a href="tel:0637620992" class="contact-card reveal" style="max-width:700px;margin:0 auto;display:block">
-      <div style="display:flex;align-items:center;justify-content:center;gap:1rem">
-        <div class="cc-icon" style="margin:0">📱</div>
-        <div style="text-align:left">
-          <div class="cc-label">PHONE</div>
-          <div class="cc-val">+212 637 620 992</div>
-        </div>
-      </div>
-    </a>
-    <div class="availability reveal">
-      <span class="status-dot"></span>
-      DISPONIBLE POUR STAGE PFA — MAROC / REMOTE
-    </div>
-  </div>
-</section>
+  <footer>
+    <span>Chaima Charif · Cybersecurity Engineer · 2026</span>
+    <span>FSTG Marrakech · SIT Program</span>
+  </footer>
+</main>
 
-<footer>
-  <div>CHAIMA CHARIF · CYBERSECURITY ENGINEER · 2025</div>
-  <div>FSTG MARRAKECH · SIT PROGRAM</div>
-</footer>
+<button id="toTop" aria-label="Back to top">↑</button>
 
 <script>
-// ── CANVAS STARFIELD ──
-const canvas = document.getElementById('bg-canvas');
-const ctx = canvas.getContext('2d');
-let W, H, stars = [];
-function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
-resize();
-window.addEventListener('resize', () => { resize(); initStars(); });
-function initStars(){
-  stars = Array.from({length:160}, () => ({
-    x: Math.random()*W, y: Math.random()*H,
-    r: Math.random()*1.2+.2,
-    op: Math.random()*.5+.1,
-    ts: Math.random()*.02+.005,
-    to: Math.random()*Math.PI*2,
-    spd: Math.random()*.25+.05
-  }));
-}
-initStars();
-let mx=W/2, my=H/2, t=0;
-function draw(){
-  ctx.clearRect(0,0,W,H);
-  t+=.004;
-  const nc = [[.15,.3,'0,100,255',.035],[.82,.55,'120,40,255',.03],[.5,.85,'0,200,255',.025],[.9,.1,'235,60,130',.025]];
-  nc.forEach(([nx,ny,col,a])=>{
-    const gx=nx*W, gy=ny*H, r=Math.min(W,H)*.28;
-    const g=ctx.createRadialGradient(gx,gy,0,gx,gy,r);
-    g.addColorStop(0,`rgba(${col},${a})`); g.addColorStop(1,'transparent');
-    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(gx,gy,r,0,Math.PI*2); ctx.fill();
-  });
-  stars.forEach(s=>{
-    const tw = Math.sin(t*60*s.ts+s.to)*.25+.75;
-    const px=(mx/W-.5)*s.spd*20, py=(my/H-.5)*s.spd*20;
-    ctx.beginPath(); ctx.arc(s.x+px,s.y+py,s.r,0,Math.PI*2);
-    ctx.fillStyle=`rgba(200,225,255,${s.op*tw})`; ctx.fill();
-  });
-  if(Math.random()<.0015){
-    const sx=Math.random()*W, sy=Math.random()*H*.4, ln=60+Math.random()*100;
-    const sg=ctx.createLinearGradient(sx,sy,sx+ln,sy+ln*.25);
-    sg.addColorStop(0,'rgba(0,210,255,.7)'); sg.addColorStop(1,'transparent');
-    ctx.strokeStyle=sg; ctx.lineWidth=.8; ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(sx+ln,sy+ln*.25); ctx.stroke();
+  // subtle tilt on the hero illustration, following the pointer (desktop only, respects reduced motion)
+  const art = document.querySelector('.hero-art');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (art && !reduceMotion && window.matchMedia('(hover: hover)').matches) {
+    art.style.transition = 'transform .25s ease-out';
+    art.addEventListener('mousemove', (e) => {
+      const r = art.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      art.style.transform = `rotateY(${px * 10}deg) rotateX(${py * -10}deg)`;
+    });
+    art.addEventListener('mouseleave', () => { art.style.transform = 'rotateY(0) rotateX(0)'; });
   }
-  requestAnimationFrame(draw);
-}
-draw();
 
-// ── CURSOR ──
-const cur = document.getElementById('cur');
-const curR = document.getElementById('cur-ring');
-let lx=0,ly=0;
-document.addEventListener('mousemove', e=>{
-  lx=e.clientX; ly=e.clientY; mx=lx; my=ly;
-  cur.style.left=lx+'px'; cur.style.top=ly+'px';
-  setTimeout(()=>{ curR.style.left=lx+'px'; curR.style.top=ly+'px'; },80);
-});
-document.querySelectorAll('a,.btn,.proj-card,.cert-row,.stat-card,.contact-card,.pill').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{ cur.style.width='18px'; cur.style.height='18px'; cur.style.background='var(--violet)'; curR.style.width='50px'; curR.style.height='50px'; curR.style.borderColor='rgba(139,92,246,.5)'; });
-  el.addEventListener('mouseleave',()=>{ cur.style.width='10px'; cur.style.height='10px'; cur.style.background='var(--cyan)'; curR.style.width='34px'; curR.style.height='34px'; curR.style.borderColor='rgba(0,210,255,.4)'; });
-});
-
-// ── CARD GLOW ──
-document.querySelectorAll('.proj-card').forEach(c=>{
-  c.addEventListener('mousemove',e=>{
-    const r=c.getBoundingClientRect();
-    c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');
-    c.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');
+  // back to top button
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    toTop.classList.toggle('show', window.scrollY > 700);
   });
-});
+  toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 
-// ── INTERSECTION OBSERVER ──
-const io = new IntersectionObserver(entries=>entries.forEach(e=>{
-  if(e.isIntersecting) e.target.classList.add('vis');
-}),{threshold:.12});
-document.querySelectorAll('.reveal,.tl-item').forEach(el=>io.observe(el));
+  // project filter tabs
+  const tabs = document.querySelectorAll('#filterTabs button');
+  const cards = document.querySelectorAll('#projGrid .proj-card');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const f = tab.dataset.filter;
+      cards.forEach(card => {
+        card.classList.toggle('hidden', f !== 'all' && card.dataset.status !== f);
+      });
+    });
+  });
 </script>
+
 </body>
 </html>
