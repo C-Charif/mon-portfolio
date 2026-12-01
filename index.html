@@ -3,319 +3,384 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chaima Charif — Élève-ingénieure en cybersécurité</title>
-<meta name="description" content="Chaima Charif, élève-ingénieure en cybersécurité (blue team, OT/ICS, GRC). Audit IEC 62443, SOC Wazuh, certifiée ISO/IEC 27001:2022 Information Security Associate. Recherche un stage PFE dès février 2027.">
+<title>Chaima Charif — Cybersécurité · Blue team · OT/ICS · GRC</title>
+<meta name="description" content="Portfolio de Chaima Charif, élève-ingénieure en cybersécurité : SOC/SIEM, sécurité OT/ICS (IEC 62443), GRC (ISO/IEC 27001). Recherche un stage PFE dès février 2027.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2322d3b0' d='M12 2 20 6v5c0 5-3.5 9-8 11-4.5-2-8-6-8-11V6z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#ffffff; --surface:#f5f7fa; --ink:#14202e; --muted:#51606f;
-  --line:#dde3ea; --accent:#0b5c8a; --accent-soft:#e6f1f8; --on-accent:#ffffff;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0f1720; --surface:#16212c; --ink:#e8edf2; --muted:#9aa8b6;
-        --line:#26343f; --accent:#5db4e6; --accent-soft:#12303f; --on-accent:#0f1720;}
+  --bg:#070c15; --bg2:#0b1220; --panel:#0f1727; --panel2:#142036; --line:#1d2a42;
+  --ink:#e8eef6; --muted:#8fa0b8; --accent:#22d3b0; --accent-dim:rgba(34,211,176,.12);
+  --amber:#f5b544; --sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:1rem;line-height:1.65}
-a{color:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;overflow-x:hidden;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:48px 48px}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#04110e}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
 
-/* navigation */
-header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-.brand{font-weight:600;text-decoration:none}
-nav{display:flex;gap:22px;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none;font-size:.93rem}
-nav a:hover{color:var(--accent)}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(7,12,21,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--mono);font-size:.9rem;font-weight:500}
+.logo b{color:var(--accent);font-weight:500}
+.links{display:flex;align-items:center;gap:6px}
+.links a{padding:8px 14px;border-radius:8px;font-size:.9rem;color:var(--muted);transition:color .15s,background .15s}
+.links a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.links .cta{color:#04110e;background:var(--accent);font-weight:600;margin-left:8px}
+.links .cta:hover{background:#4ee6c6;color:#04110e}
+@media(max-width:820px){.links a:not(.cta){display:none}}
 
 /* hero */
-.hero{padding:72px 0 56px}
-.hero h1{font-size:clamp(2.2rem,5vw,3.2rem);line-height:1.1;font-weight:700;letter-spacing:-.02em}
-.hero .role{margin-top:12px;font-size:1.2rem;color:var(--accent);font-weight:500}
-.hero .lead{margin-top:18px;max-width:640px;color:var(--muted);font-size:1.05rem}
-.status{display:inline-block;margin-top:22px;padding:6px 14px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-size:.92rem;font-weight:500}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-block;padding:11px 22px;border-radius:6px;border:1px solid var(--accent);text-decoration:none;font-weight:500;font-size:.95rem}
-.btn.primary{background:var(--accent);color:var(--on-accent)}
-.btn.primary:hover{opacity:.9}
-.btn.ghost{color:var(--accent)}
-.btn.ghost:hover{background:var(--accent-soft)}
+.hero{padding:84px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr}}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line);border-radius:100px;background:var(--panel);font-size:.85rem;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(34,211,176,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(34,211,176,0)}100%{box-shadow:0 0 0 0 rgba(34,211,176,0)}}
+h1{margin-top:24px;font-size:clamp(2.8rem,6.4vw,4.8rem);line-height:1.02;font-weight:800;letter-spacing:-.035em}
+.role{margin-top:18px;font-size:1.25rem;font-weight:600;color:var(--accent)}
+.lead{margin-top:16px;max-width:540px;color:var(--muted);font-size:1.05rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{padding:13px 24px;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid var(--line);background:var(--panel);transition:border-color .15s,transform .15s}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#04110e}
+.btn.main:hover{background:#4ee6c6}
+
+/* purdue diagram */
+.diagram{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.dbar{display:flex;align-items:center;gap:7px;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--bg2);font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+.dbar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dbar span{margin-left:8px}
+.layers{padding:18px;display:grid;gap:8px}
+.layer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);font-size:.86rem}
+.layer small{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.layer.dmz{border-style:dashed;border-color:rgba(245,181,68,.55);color:var(--amber);background:rgba(245,181,68,.06)}
+.layer.scope{border-color:var(--accent);background:var(--accent-dim)}
+.layer.scope small{color:var(--accent)}
+.dcap{padding:0 18px 18px;font-size:.8rem;color:var(--muted)}
+.dcap b{color:var(--accent);font-weight:600}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.stat{padding:22px 24px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat b{display:block;font-size:2rem;font-weight:800;letter-spacing:-.02em}
+.stat span{font-size:.86rem;color:var(--muted)}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:none}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 
 /* sections */
-section{padding:56px 0;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:200px 1fr;gap:32px}
-.row > h2{font-size:1.15rem;font-weight:600}
-@media (max-width:720px){.row{grid-template-columns:1fr;gap:20px}}
-p + p{margin-top:12px}
-.muted{color:var(--muted)}
+section{padding:88px 0 0}
+.sh{margin-bottom:36px}
+.sh h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.sh p{margin-top:8px;color:var(--muted);max-width:560px}
 
-/* experience */
-.item + .item{margin-top:32px}
-.item h3{font-size:1.05rem;font-weight:600}
-.item .meta{color:var(--muted);font-size:.92rem;margin:2px 0 10px}
-.item ul{padding-left:20px}
-.item li{margin-bottom:6px}
-.item li::marker{color:var(--accent)}
+/* focus cards */
+.focus{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.focus{grid-template-columns:1fr}}
+.card{padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--panel);transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.ico{width:42px;height:42px;border-radius:10px;background:var(--accent-dim);display:grid;place-items:center;margin-bottom:18px}
+.ico svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.15rem;font-weight:700;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.94rem}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.chip{font-family:var(--mono);font-size:.74rem;padding:4px 10px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);color:#b9c6d8}
 
-/* projets */
-.group + .group{margin-top:40px}
-.group > h3{font-size:.95rem;font-weight:600;color:var(--muted);margin-bottom:14px}
-.proj{padding:18px 20px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
-.proj + .proj{margin-top:12px}
-.proj header{all:unset;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
-.proj h4{font-size:1rem;font-weight:600}
-.tag{font-size:.8rem;padding:2px 10px;border-radius:20px;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
-.tag.wip{color:var(--accent);border-color:var(--accent)}
-.proj p{margin-top:6px;color:var(--muted);font-size:.95rem}
-.stack{margin-top:10px;font-size:.85rem;color:var(--accent);font-weight:500}
+/* timeline */
+.tl{position:relative;padding-left:30px}
+.tl::before{content:'';position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.ti{position:relative;padding:24px 26px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.ti + .ti{margin-top:16px}
+.ti::before{content:'';position:absolute;left:-30px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
+.ti.hl{border-color:rgba(34,211,176,.45)}
+.ti.hl::before{border-color:var(--accent);background:var(--accent)}
+.thead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.thead h3{font-size:1.1rem;font-weight:700}
+.when{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.org{color:var(--accent);font-size:.92rem;margin:3px 0 12px}
+.ti ul{padding-left:20px;color:#c3cfdf;font-size:.94rem}
+.ti li{margin-bottom:6px}.ti li::marker{color:var(--accent)}
 
-/* compétences */
-.skills{display:grid;gap:18px}
-.skills dt{font-weight:600;font-size:.95rem}
-.skills dd{color:var(--muted);font-size:.95rem}
+/* projects */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tabs button{font:inherit;font-size:.88rem;padding:9px 18px;border-radius:100px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:all .15s}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{background:var(--accent-dim);color:var(--accent);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.proj{display:flex;flex-direction:column;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--panel);transition:border-color .15s,transform .15s}
+.proj:hover{border-color:var(--accent);transform:translateY(-2px)}
+.proj.off{display:none}
+.pmeta{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px;align-items:center}
+.cat{font-family:var(--mono);font-size:.72rem;color:var(--accent)}
+.st{font-size:.74rem;padding:3px 10px;border-radius:100px;border:1px solid var(--line);color:var(--muted)}
+.st.wip{color:var(--amber);border-color:rgba(245,181,68,.5)}
+.proj h3{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+.proj p{color:var(--muted);font-size:.92rem;flex:1}
+.proj .res{margin-top:12px;font-size:.88rem;color:var(--accent);font-weight:600}
+.stack{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.74rem;color:#b9c6d8}
 
-/* certifications */
-.certs{list-style:none}
-.certs li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.certs li:first-child{padding-top:0}
-.certs li:last-child{border-bottom:none}
-.certs .n{font-weight:500}
-.certs .i{color:var(--muted);font-size:.92rem}
-.certs .new{font-size:.75rem;background:var(--accent);color:var(--on-accent);padding:2px 8px;border-radius:4px;margin-left:8px;font-weight:600;vertical-align:middle}
+/* certs */
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.cgrid{grid-template-columns:1fr}}
+.cert{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.cert b{display:block;font-size:.95rem;font-weight:600}
+.cert span{font-size:.82rem;color:var(--muted)}
+.cert.feat{grid-column:1/-1;display:flex;gap:20px;align-items:center;padding:26px;border-color:rgba(34,211,176,.5);background:linear-gradient(120deg,var(--accent-dim),var(--panel) 60%)}
+.cert.feat .ico{margin:0;flex-shrink:0;width:52px;height:52px}
+.cert.feat b{font-size:1.15rem}
+.new{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:5px;background:var(--accent);color:#04110e;font-size:.7rem;font-weight:700;vertical-align:middle}
 
-/* contact */
-.contact-list{list-style:none}
-.contact-list li{padding:6px 0}
-.contact-list span{display:inline-block;width:110px;color:var(--muted)}
-.contact-list a{color:var(--accent);text-decoration:none}
-.contact-list a:hover{text-decoration:underline}
+/* edu + contact */
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.edu{grid-template-columns:1fr}}
+.edu .when{display:block;margin-bottom:8px}
+.edu b{display:block;font-weight:700;margin-bottom:4px}
+.edu span{color:var(--muted);font-size:.9rem}
+.contact{padding:52px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(80% 120% at 0% 100%,var(--accent-dim),transparent 60%),var(--panel)}
+.contact h2{font-size:clamp(1.8rem,3.8vw,2.6rem);font-weight:800;letter-spacing:-.02em}
+.contact > p{margin-top:10px;max-width:520px;color:var(--muted)}
+.cl{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px}
+@media(max-width:640px){.contact{padding:32px 24px}.cl{grid-template-columns:1fr}}
+.cl a,.cl div{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:rgba(7,12,21,.5)}
+.cl a:hover{border-color:var(--accent)}
+.cl small{display:block;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.cl span{font-weight:600;word-break:break-word}
+footer{padding:48px 0 56px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
-footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="#top">Chaima Charif</a>
-    <nav aria-label="Navigation principale">
-      <a href="#experience">Expérience</a>
-      <a href="#projets">Projets</a>
-      <a href="#competences">Compétences</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
+<div class="nav"><div class="wrap">
+  <a class="logo" href="#top">chaima<b>@</b>sec:~$</a>
+  <nav class="links" aria-label="Navigation principale">
+    <a href="#focus">Domaines</a><a href="#experience">Expérience</a><a href="#projets">Projets</a><a href="#certifications">Certifications</a>
+    <a class="cta" href="#contact">Me contacter</a>
+  </nav>
+</div></div>
 
 <main id="top">
-  <div class="wrap">
-    <div class="hero">
-      <h1>Chaima Charif</h1>
-      <p class="role">Élève-ingénieure en cybersécurité · Blue team, OT/ICS, GRC</p>
-      <p class="lead">Je travaille sur la détection (SIEM, IDS), la sécurité réseau et la sécurité des systèmes industriels. J’ai réalisé un audit de maturité IEC 62443 chez Ciments du Maroc et je viens d’obtenir la certification ISO/IEC 27001:2022 Information Security Associate.</p>
-      <span class="status">Recherche un stage de fin d’études (PFE) à partir de février 2027</span>
-      <div class="actions">
-        <a class="btn primary" href="CHARIF_Chaima_CV_PFE2027.pdf" download>Télécharger mon CV</a>
-        <a class="btn ghost" href="#contact">Me contacter</a>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><i class="dot"></i>Disponible pour un stage PFE · février 2027</span>
+        <h1>Chaima<br>Charif</h1>
+        <p class="role">Élève-ingénieure en cybersécurité</p>
+        <p class="lead">Détection SIEM/IDS, sécurité des systèmes industriels OT/ICS et gouvernance des risques. Auteure d’un audit de maturité IEC 62443 chez Ciments du Maroc, certifiée ISO/IEC 27001:2022 Information Security Associate.</p>
+        <div class="btns">
+          <a class="btn main" href="CHARIF_Chaima_CV_PFE2027.pdf" download>Télécharger mon CV</a>
+          <a class="btn" href="#projets">Voir mes projets</a>
+        </div>
       </div>
+
+      <div class="diagram" role="img" aria-label="Modèle de Purdue : niveaux 0 à 4 avec zone démilitarisée, le DCS est le périmètre de mon audit IEC 62443">
+        <div class="dbar"><i></i><i></i><i></i><span>modele-de-purdue.view</span></div>
+        <div class="layers">
+          <div class="layer"><span>Entreprise (IT)</span><small>Niveau 4</small></div>
+          <div class="layer dmz"><span>Zone démilitarisée IT/OT</span><small>Niveau 3.5</small></div>
+          <div class="layer"><span>Supervision SCADA</span><small>Niveau 3</small></div>
+          <div class="layer scope"><span>Contrôle DCS Siemens PCS7</span><small>Niveau 2</small></div>
+          <div class="layer scope"><span>Automates et E/S</span><small>Niveau 1</small></div>
+          <div class="layer"><span>Process physique</span><small>Niveau 0</small></div>
+        </div>
+        <p class="dcap"><b>Surligné :</b> le périmètre de mon audit IEC 62443 sur la ligne de broyage cru.</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>24</b><span>critères d’audit IEC 62443</span></div>
+      <div class="stat"><b>12</b><span>intrusions simulées détectées</span></div>
+      <div class="stat"><b>3</b><span>compétitions CTF</span></div>
+      <div class="stat"><b>7</b><span>certifications</span></div>
     </div>
   </div>
 
-  <section id="profil">
-    <div class="wrap row">
-      <h2>Profil</h2>
-      <div>
-        <p>Élève-ingénieure en cycle Security &amp; Information Technologies (SIT) à la FSTG Marrakech, Université Cadi Ayyad, basée à Marrakech.</p>
-        <p>Mon parcours combine trois axes : la défense (supervision SIEM, détection d’intrusions, segmentation réseau), la sécurité industrielle (IEC 62443, modèle de Purdue, Modbus, MITRE ATT&amp;CK for ICS) et la gouvernance des risques (ISO/IEC 27001, EBIOS RM, ISO 19011).</p>
-        <p class="muted">Langues : arabe (langue maternelle), français (courant), anglais (B2).</p>
+  <section id="focus">
+    <div class="sh"><h2>Trois domaines, une logique</h2><p>Détecter, comprendre les environnements industriels, et cadrer le risque.</p></div>
+    <div class="focus">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Défense et détection</h3>
+        <p>Supervision SIEM, règles de détection, IDS/IPS, segmentation réseau et analyse de logs.</p>
+        <div class="chips"><span class="chip">Wazuh</span><span class="chip">Kibana</span><span class="chip">Suricata</span><span class="chip">pfSense</span><span class="chip">Wireshark</span></div>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M12 10v4"/></svg></div>
+        <h3>Sécurité OT/ICS</h3>
+        <p>Audit de maturité, modèle de Purdue, protocoles industriels et scénarios d’attaque cartographiés.</p>
+        <div class="chips"><span class="chip">IEC 62443</span><span class="chip">Modbus/S7comm</span><span class="chip">MITRE ATT&amp;CK ICS</span><span class="chip">SCADA</span></div>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg></div>
+        <h3>Gouvernance et risques</h3>
+        <p>Appréciation et traitement des risques, SMSI, politiques et contrôles, audit interne.</p>
+        <div class="chips"><span class="chip">ISO/IEC 27001</span><span class="chip">EBIOS RM</span><span class="chip">ISO 19011</span></div>
       </div>
     </div>
   </section>
 
   <section id="experience">
-    <div class="wrap row">
-      <h2>Expérience</h2>
-      <div>
-        <div class="item">
-          <h3>Stagiaire cybersécurité OT/ICS (PFA)</h3>
-          <p class="meta">Ciments du Maroc, Marrakech · juillet – août 2026</p>
-          <ul>
-            <li>Audit de maturité cybersécurité de la ligne de broyage cru (DCS Siemens PCS7/CEMAT) selon l’IEC 62443.</li>
-            <li>Conception d’une grille de 24 critères (FR1–FR7) sur une échelle de maturité de 0 à 5.</li>
-            <li>Entretiens avec les opérateurs, revue technique sur site, analyse des politiques de sécurité.</li>
-            <li>Livrables : rapport d’audit, analyse d’écarts, plan d’action priorisé.</li>
-          </ul>
-        </div>
-        <div class="item">
-          <h3>Vie associative, CSC Club</h3>
-          <p class="meta">FSTG Marrakech · 2025</p>
-          <ul>
-            <li>Responsable administrative de l’organisation d’un CTF : cahier des charges, comptes rendus, coordination avec la direction.</li>
-            <li>Animatrice d’un atelier d’initiation à la cybersécurité.</li>
-            <li>Participation à 3 compétitions CTF : MACC, PicoCTF, ST4F1IT.</li>
-          </ul>
-        </div>
+    <div class="sh"><h2>Expérience</h2><p>Stage en environnement industriel et engagement associatif.</p></div>
+    <div class="tl">
+      <div class="ti hl">
+        <div class="thead"><h3>Stagiaire cybersécurité OT/ICS (PFA)</h3><span class="when">Juil. – août 2026</span></div>
+        <div class="org">Ciments du Maroc · Marrakech</div>
+        <ul>
+          <li>Audit de maturité de la ligne de broyage cru (DCS Siemens PCS7/CEMAT) selon l’IEC 62443.</li>
+          <li>Conception d’une grille de 24 critères (FR1–FR7) sur une échelle de maturité de 0 à 5.</li>
+          <li>Entretiens avec les opérateurs, revue technique sur site, analyse des politiques de sécurité.</li>
+          <li>Livrables : rapport d’audit, analyse d’écarts, plan d’action priorisé.</li>
+        </ul>
+      </div>
+      <div class="ti">
+        <div class="thead"><h3>Vie associative, CSC Club</h3><span class="when">2025</span></div>
+        <div class="org">FSTG Marrakech</div>
+        <ul>
+          <li>Responsable administrative de l’organisation d’un CTF.</li>
+          <li>Animatrice d’un atelier d’initiation à la cybersécurité.</li>
+          <li>Participation à 3 compétitions CTF : MACC, PicoCTF, ST4F1IT.</li>
+        </ul>
       </div>
     </div>
   </section>
 
   <section id="projets">
-    <div class="wrap row">
-      <h2>Projets</h2>
-      <div>
-        <div class="group">
-          <h3>Cybersécurité et réseau</h3>
-
-          <article class="proj">
-            <header><h4>Laboratoire SOC avec Wazuh</h4><span class="tag">Terminé</span></header>
-            <p>Déploiement d’un SIEM Wazuh avec règles de détection personnalisées, tableaux de bord Kibana et alertes en temps réel. 12 intrusions simulées détectées.</p>
-            <div class="stack">Wazuh · Kibana · Linux</div>
-          </article>
-
-          <article class="proj">
-            <header><h4>Architecture sécurisée pfSense, OpenVPN et Suricata</h4><span class="tag">Terminé</span></header>
-            <p>Segmentation LAN/DMZ/WAN, filtrage et supervision des logs, VPN client-to-site avec PKI, détection et prévention d’intrusions.</p>
-            <div class="stack">pfSense · OpenVPN · Suricata</div>
-          </article>
-
-          <article class="proj">
-            <header><h4>Démonstrateur Modbus avec détection d’intrusion</h4><span class="tag">Terminé</span></header>
-            <p>Simulateur d’automate avec journalisation IDS, aligné sur l’IEC 62443 et MITRE ATT&amp;CK for ICS.</p>
-            <div class="stack">Python · Modbus · Wireshark</div>
-          </article>
-
-          <article class="proj">
-            <header><h4>Sécurité SCADA et réseaux industriels</h4><span class="tag">Terminé</span></header>
-            <p>Environnement SCADA/ICS simulé : architecture réseau, communication PLC–SCADA, contrôles de base.</p>
-            <div class="stack">SCADA · ICS</div>
-          </article>
-
-          <article class="proj">
-            <header><h4>Pipeline DevSecOps augmentée par IA, projet InvoicePay</h4><span class="tag wip">En cours</span></header>
-            <p>Module Sécurité des applications et des services : conception et mise en œuvre d’une pipeline pour applications Python (FastAPI, Django, Flask), appliquée à InvoicePay (FastAPI, Flutter, équipe de 4).</p>
-            <div class="stack">FastAPI · GitLab CI/CD · Docker</div>
-          </article>
-
-          <article class="proj">
-            <header><h4>Laboratoire de cybersécurité sur cluster Proxmox</h4><span class="tag">Terminé</span></header>
-            <p>3 machines virtuelles isolées derrière un pare-feu pfSense (CentOS, Ubuntu Server) sur l’infrastructure de la faculté.</p>
-            <div class="stack">Proxmox · pfSense · Linux</div>
-          </article>
-
-          <article class="proj">
-            <header><h4>Administration réseau Windows Server 2019</h4><span class="tag">Terminé</span></header>
-            <p>Environnement d’entreprise avec annuaire Active Directory, DNS et DHCP.</p>
-            <div class="stack">Active Directory · DNS · DHCP</div>
-          </article>
-        </div>
-
-        <div class="group">
-          <h3>Développement</h3>
-
-          <article class="proj">
-            <header><h4>Gestion de présence par reconnaissance faciale</h4><span class="tag">Terminé</span></header>
-            <p>Reconnaissance faciale (FastAPI), tableau de bord web React/PostgreSQL et application mobile Flutter.</p>
-            <div class="stack">Python · OpenCV · Flutter · Spring Boot</div>
-          </article>
-
-          <article class="proj">
-            <header><h4>KotbiHousing, application de location de logements</h4><span class="tag">Terminé</span></header>
-            <p>Application web de recherche et de gestion de logements à louer.</p>
-            <div class="stack">Spring Boot · React</div>
-          </article>
-
-          <article class="proj">
-            <header><h4>Classification de données médicales par machine learning</h4><span class="tag">Terminé</span></header>
-            <p>Pipeline de classification (94,2 % de précision), modélisation UML, tableau de bord React.</p>
-            <div class="stack">Python · React · Scrum</div>
-          </article>
-
-          <article class="proj">
-            <header><h4>Application Android des restaurants de Marrakech</h4><span class="tag">Terminé</span></header>
-            <p>Liste et détails des restaurants, tableau de bord administrateur, authentification, chatbot de recommandation.</p>
-            <div class="stack">Java · Android SDK</div>
-          </article>
-        </div>
-
-        <p class="muted" style="margin-top:28px">Le code source est disponible sur <a href="https://github.com/C-Charif" target="_blank" rel="noopener" style="color:var(--accent)">github.com/C-Charif</a>.</p>
-      </div>
+    <div class="sh"><h2>Projets</h2><p>Laboratoires, démonstrateurs et applications. Le code est sur <a href="https://github.com/C-Charif" target="_blank" rel="noopener" style="color:var(--accent)">github.com/C-Charif</a>.</p></div>
+    <div class="tabs" id="tabs">
+      <button class="on" data-f="all">Tous</button>
+      <button data-f="def">Défense et réseau</button>
+      <button data-f="ot">OT/ICS</button>
+      <button data-f="dev">Développement</button>
     </div>
-  </section>
-
-  <section id="competences">
-    <div class="wrap row">
-      <h2>Compétences</h2>
-      <dl class="skills">
-        <div><dt>Blue team</dt><dd>Wazuh (SIEM), Kibana, Suricata IDS/IPS, analyse de logs et d’alertes, Wireshark</dd></div>
-        <div><dt>Réseau et systèmes</dt><dd>pfSense, OpenVPN, DMZ, iptables, Nmap, Active Directory, Linux, Windows Server, Proxmox</dd></div>
-        <div><dt>OT/ICS</dt><dd>IEC 62443, modèle de Purdue, Modbus/S7comm, MITRE ATT&amp;CK for ICS</dd></div>
-        <div><dt>Gouvernance et risques</dt><dd>ISO/IEC 27001:2022 (SMSI, appréciation et traitement des risques, audit interne), EBIOS RM, ISO 19011</dd></div>
-        <div><dt>Développement et outils</dt><dd>Python, Java, React, Flutter, Spring Boot, Docker, GitLab CI/CD</dd></div>
-      </dl>
+    <div class="grid" id="grid">
+      <article class="proj" data-c="def">
+        <div class="pmeta"><span class="cat">DÉFENSE · SIEM</span><span class="st">Terminé</span></div>
+        <h3>Laboratoire SOC avec Wazuh</h3>
+        <p>Déploiement d’un SIEM avec règles de détection personnalisées, tableaux de bord et alertes en temps réel.</p>
+        <div class="res">12 intrusions simulées détectées</div>
+        <div class="stack">Wazuh · Kibana · Linux</div>
+      </article>
+      <article class="proj" data-c="def">
+        <div class="pmeta"><span class="cat">DÉFENSE · RÉSEAU</span><span class="st">Terminé</span></div>
+        <h3>Architecture sécurisée pfSense, OpenVPN, Suricata</h3>
+        <p>Segmentation LAN/DMZ/WAN, filtrage et supervision des logs, VPN client-to-site avec PKI, détection et prévention d’intrusions.</p>
+        <div class="stack">pfSense · OpenVPN · Suricata</div>
+      </article>
+      <article class="proj" data-c="ot">
+        <div class="pmeta"><span class="cat">OT/ICS · DÉTECTION</span><span class="st">Terminé</span></div>
+        <h3>Démonstrateur Modbus avec détection d’intrusion</h3>
+        <p>Simulateur d’automate avec journalisation IDS, aligné sur l’IEC 62443 et MITRE ATT&amp;CK for ICS.</p>
+        <div class="stack">Python · Modbus · Wireshark</div>
+      </article>
+      <article class="proj" data-c="ot">
+        <div class="pmeta"><span class="cat">OT/ICS · SCADA</span><span class="st">Terminé</span></div>
+        <h3>Sécurité SCADA et réseaux industriels</h3>
+        <p>Environnement SCADA/ICS simulé : architecture réseau, communication PLC–SCADA, contrôles de base.</p>
+        <div class="stack">SCADA · ICS</div>
+      </article>
+      <article class="proj" data-c="def">
+        <div class="pmeta"><span class="cat">DEVSECOPS · APPSEC</span><span class="st wip">En cours</span></div>
+        <h3>Pipeline DevSecOps augmentée par IA</h3>
+        <p>Module Sécurité des applications et des services : conception et mise en œuvre pour applications Python (FastAPI, Django, Flask), appliquées à InvoicePay (équipe de 4).</p>
+        <div class="stack">FastAPI · Flutter · GitLab CI/CD</div>
+      </article>
+      <article class="proj" data-c="def">
+        <div class="pmeta"><span class="cat">SYSTÈMES · RÉSEAU</span><span class="st">Terminé</span></div>
+        <h3>Administration Windows Server 2019</h3>
+        <p>Environnement d’entreprise avec annuaire Active Directory, DNS et DHCP.</p>
+        <div class="stack">Active Directory · DNS · DHCP</div>
+      </article>
+      <article class="proj" data-c="dev">
+        <div class="pmeta"><span class="cat">IA · VISION</span><span class="st">Terminé</span></div>
+        <h3>Gestion de présence par reconnaissance faciale</h3>
+        <p>Reconnaissance faciale (FastAPI), tableau de bord web React/PostgreSQL et application mobile Flutter.</p>
+        <div class="stack">Python · OpenCV · Flutter · Spring Boot</div>
+      </article>
+      <article class="proj" data-c="dev">
+        <div class="pmeta"><span class="cat">WEB</span><span class="st">Terminé</span></div>
+        <h3>KotbiHousing, location de logements</h3>
+        <p>Application web de recherche et de gestion de logements à louer.</p>
+        <div class="stack">Spring Boot · React</div>
+      </article>
+      <article class="proj" data-c="dev">
+        <div class="pmeta"><span class="cat">IA · DONNÉES</span><span class="st">Terminé</span></div>
+        <h3>Classification de données médicales</h3>
+        <p>Pipeline de machine learning, modélisation UML et tableau de bord React.</p>
+        <div class="res">94,2 % de précision</div>
+        <div class="stack">Python · React · Scrum</div>
+      </article>
+      <article class="proj" data-c="dev">
+        <div class="pmeta"><span class="cat">MOBILE</span><span class="st">Terminé</span></div>
+        <h3>Application Android des restaurants de Marrakech</h3>
+        <p>Liste et détails des restaurants, tableau de bord administrateur, authentification, chatbot de recommandation.</p>
+        <div class="stack">Java · Android SDK</div>
+      </article>
     </div>
   </section>
 
   <section id="certifications">
-    <div class="wrap row">
-      <h2>Certifications</h2>
-      <ul class="certs">
-        <li><span class="n">ISO/IEC 27001:2022 Information Security Associate™<span class="new">Nouveau</span></span><span class="i">SkillFront · 2026</span></li>
-        <li><span class="n">EBIOS Risk Manager</span><span class="i">Club EBIOS</span></li>
-        <li><span class="n">OPSWAT ICIP (Critical Infrastructure Protection)</span><span class="i">OPSWAT Academy</span></li>
-        <li><span class="n">OECA et ONSA</span><span class="i"></span></li>
-        <li><span class="n">Ethical Hacker</span><span class="i">Cisco Networking Academy</span></li>
-        <li><span class="n">Introduction to Cybersecurity</span><span class="i">Cisco Networking Academy</span></li>
-        <li><span class="n">ISC2 Candidate</span><span class="i">ISC2</span></li>
-      </ul>
+    <div class="sh"><h2>Certifications</h2><p>Gouvernance, sécurité industrielle et sécurité offensive de base.</p></div>
+    <div class="cgrid">
+      <div class="cert feat">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/></svg></div>
+        <div><b>ISO/IEC 27001:2022 Information Security Associate™<span class="new">Nouveau</span></b><span>SkillFront · 2026 · SMSI, appréciation et traitement des risques, politiques et contrôles, audit interne</span></div>
+      </div>
+      <div class="cert"><b>EBIOS Risk Manager</b><span>Club EBIOS</span></div>
+      <div class="cert"><b>OPSWAT ICIP</b><span>Critical Infrastructure Protection</span></div>
+      <div class="cert"><b>OPSWAT OECA et ONSA</b><span>OPSWAT Academy</span></div>
+      <div class="cert"><b>Ethical Hacker</b><span>Cisco Networking Academy</span></div>
+      <div class="cert"><b>Introduction to Cybersecurity</b><span>Cisco Networking Academy</span></div>
+      <div class="cert"><b>ISC2 Candidate</b><span>ISC2</span></div>
     </div>
   </section>
 
   <section id="formation">
-    <div class="wrap row">
-      <h2>Formation</h2>
-      <div>
-        <div class="item">
-          <h3>Cycle ingénieur Security &amp; Information Technologies (SIT)</h3>
-          <p class="meta">FSTG Marrakech, Université Cadi Ayyad · 2024 – présent</p>
-        </div>
-        <div class="item">
-          <h3>DEUG Mathématiques et Informatique</h3>
-          <p class="meta">FS Ben M’Sick, Université Hassan II, Casablanca · 2022 – 2024</p>
-        </div>
-        <div class="item">
-          <h3>Baccalauréat Mathématiques (option A)</h3>
-          <p class="meta">Lycée Errachdi, Boujdour · 2022</p>
-        </div>
+    <div class="sh"><h2>Formation</h2></div>
+    <div class="edu">
+      <div class="card"><span class="when">2024 – présent</span><b>Cycle ingénieur SIT</b><span>Security &amp; Information Technologies, FSTG Marrakech, Université Cadi Ayyad</span></div>
+      <div class="card"><span class="when">2022 – 2024</span><b>DEUG Mathématiques et Informatique</b><span>FS Ben M’Sick, Université Hassan II, Casablanca</span></div>
+      <div class="card"><span class="when">2022</span><b>Baccalauréat Mathématiques (A)</b><span>Lycée Errachdi, Boujdour</span></div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-bottom:40px">
+    <div class="contact">
+      <h2>Parlons de votre équipe sécurité</h2>
+      <p>Je recherche un stage de fin d’études (PFE) à partir de février 2027 en défense, sécurité OT/ICS ou GRC. Langues : arabe, français (courant), anglais (B2).</p>
+      <div class="cl">
+        <a href="mailto:c.charif1407@uca.ac.ma"><small>E-mail</small><span>c.charif1407@uca.ac.ma</span></a>
+        <a href="tel:+212637620992"><small>Téléphone</small><span>+212 637 620 992</span></a>
+        <a href="https://www.linkedin.com/in/charif-chaima-28552434b" target="_blank" rel="noopener"><small>LinkedIn</small><span>charif-chaima-28552434b</span></a>
+        <a href="https://github.com/C-Charif" target="_blank" rel="noopener"><small>GitHub</small><span>github.com/C-Charif</span></a>
       </div>
     </div>
   </section>
 
-  <section id="contact">
-    <div class="wrap row">
-      <h2>Contact</h2>
-      <div>
-        <p>Je recherche un stage de fin d’études (PFE) à partir de février 2027 en cybersécurité défensive, sécurité OT/ICS ou GRC.</p>
-        <ul class="contact-list" style="margin-top:18px">
-          <li><span>E-mail</span><a href="mailto:c.charif1407@uca.ac.ma">c.charif1407@uca.ac.ma</a></li>
-          <li><span>Téléphone</span><a href="tel:+212637620992">+212 637 620 992</a></li>
-          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/charif-chaima-28552434b" target="_blank" rel="noopener">linkedin.com/in/charif-chaima-28552434b</a></li>
-          <li><span>GitHub</span><a href="https://github.com/C-Charif" target="_blank" rel="noopener">github.com/C-Charif</a></li>
-          <li><span>Localisation</span>Marrakech, Maroc</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+  <footer><span>Chaima Charif · Marrakech, Maroc</span><span>FSTG Marrakech · cycle SIT · 2026</span></footer>
+</div>
 </main>
 
-<footer>
-  <div class="wrap">Chaima Charif · FSTG Marrakech, cycle SIT · 2026</div>
-</footer>
-
+<script>
+(function(){
+  var tabs=document.querySelectorAll('#tabs button'),cards=document.querySelectorAll('#grid .proj');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.classList.remove('on')});t.classList.add('on');
+    var f=t.getAttribute('data-f');
+    cards.forEach(function(c){c.classList.toggle('off',f!=='all'&&c.getAttribute('data-c')!==f)});
+  })});
+})();
+</script>
 </body>
 </html>
