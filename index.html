@@ -1,1029 +1,321 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chaima Charif — Cybersecurity Portfolio</title>
-<meta name="description" content="Chaima Charif — Cybersecurity Engineering student specializing in SOC operations, OT/ICS security and penetration testing.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23E23B5E' d='M12 2 20 6v5c0 5-3.5 9-8 11-4.5-2-8-6-8-11V6z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaima Charif — Élève-ingénieure en cybersécurité</title>
+<meta name="description" content="Chaima Charif, élève-ingénieure en cybersécurité (blue team, OT/ICS, GRC). Audit IEC 62443, SOC Wazuh, certifiée ISO/IEC 27001:2022 Information Security Associate. Recherche un stage PFE dès février 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0A0810;
-    --panel:#150F1A;
-    --panel-2:#1C1420;
-    --line:#332A38;
-    --white:#F6F1F3;
-    --muted:#B3A3AC;
-    --crimson:#E23B5E;
-    --crimson-deep:#5C1026;
-    --cyan:#3FE8DC;
-    --amber:#FFB454;
-    --sans:'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  }
+:root{
+  --bg:#ffffff; --surface:#f5f7fa; --ink:#14202e; --muted:#51606f;
+  --line:#dde3ea; --accent:#0b5c8a; --accent-soft:#e6f1f8; --on-accent:#ffffff;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1720; --surface:#16212c; --ink:#e8edf2; --muted:#9aa8b6;
+        --line:#26343f; --accent:#5db4e6; --accent-soft:#12303f; --on-accent:#0f1720;}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:1rem;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
 
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--white);
-    font-family:var(--sans);
-    line-height:1.6;
-    overflow-x:hidden;
-    background-image:radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
-    background-size:26px 26px;
-  }
-  a{color:inherit; text-decoration:none;}
-  ::selection{background:var(--crimson); color:#fff;}
-  img,svg{display:block;}
+/* navigation */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.brand{font-weight:600;text-decoration:none}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.93rem}
+nav a:hover{color:var(--accent)}
 
-  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+/* hero */
+.hero{padding:72px 0 56px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.2rem);line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.hero .role{margin-top:12px;font-size:1.2rem;color:var(--accent);font-weight:500}
+.hero .lead{margin-top:18px;max-width:640px;color:var(--muted);font-size:1.05rem}
+.status{display:inline-block;margin-top:22px;padding:6px 14px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-size:.92rem;font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:11px 22px;border-radius:6px;border:1px solid var(--accent);text-decoration:none;font-weight:500;font-size:.95rem}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{opacity:.9}
+.btn.ghost{color:var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
 
-  /* ================= TOP NAV ================= */
-  .topnav{
-    position:sticky; top:0; z-index:60;
-    display:flex; align-items:center; justify-content:space-between;
-    padding:16px 32px;
-    background:rgba(10,8,16,0.55);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid rgba(255,255,255,0.08);
-  }
-  .topnav .logo{font-family:var(--mono); font-size:0.86rem; color:var(--white); letter-spacing:0.01em;}
-  .topnav .logo span{color:var(--cyan);}
-  .topnav nav{display:flex; align-items:center; gap:4px;}
-  .topnav nav a{
-    font-family:var(--mono); font-size:0.76rem; color:var(--muted);
-    padding:9px 14px; border-radius:100px; transition:color .15s ease, background .15s ease;
-  }
-  .topnav nav a:hover{color:var(--white); background:rgba(255,255,255,0.06);}
-  .topnav .gh-btn{
-    font-family:var(--mono); font-size:0.74rem; color:var(--white);
-    border:1px solid rgba(255,255,255,0.25); padding:8px 16px; border-radius:100px;
-    display:flex; align-items:center; gap:6px; margin-left:10px;
-    transition:border-color .15s ease, background .15s ease;
-  }
-  .topnav .gh-btn:hover{border-color:var(--cyan); background:rgba(63,232,220,0.08);}
-  .topnav .burger{display:none;}
-  @media (max-width:760px){
-    .topnav nav a{display:none;}
-    .topnav .gh-btn{display:none;}
-  }
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:200px 1fr;gap:32px}
+.row > h2{font-size:1.15rem;font-weight:600}
+@media (max-width:720px){.row{grid-template-columns:1fr;gap:20px}}
+p + p{margin-top:12px}
+.muted{color:var(--muted)}
 
-  /* ================= HERO ================= */
-  .hero{
-    position:relative;
-    margin:24px 24px 0;
-    border-radius:36px;
-    padding:56px 56px 56px;
-    min-height:82vh;
-    overflow:hidden;
-    background:
-      radial-gradient(120% 140% at 85% 15%, rgba(63,232,220,0.14), transparent 55%),
-      linear-gradient(150deg, #C9264F 0%, #7A1236 42%, #200711 88%);
-    box-shadow:0 40px 80px -30px rgba(226,59,94,0.35);
-  }
+/* experience */
+.item + .item{margin-top:32px}
+.item h3{font-size:1.05rem;font-weight:600}
+.item .meta{color:var(--muted);font-size:.92rem;margin:2px 0 10px}
+.item ul{padding-left:20px}
+.item li{margin-bottom:6px}
+.item li::marker{color:var(--accent)}
 
-  .hero-topleft{position:relative; z-index:3; max-width:520px;}
-  .hero-topleft .big{
-    font-family:var(--sans); font-weight:800;
-    font-size:clamp(2.4rem, 5.2vw, 4rem);
-    letter-spacing:-0.02em;
-    color:var(--white);
-    line-height:0.95;
-  }
-  .hero-topleft .small{
-    font-family:var(--sans); font-weight:400;
-    font-size:clamp(1.6rem, 3.4vw, 2.6rem);
-    color:rgba(246,241,243,0.65);
-    line-height:1.05;
-  }
+/* projets */
+.group + .group{margin-top:40px}
+.group > h3{font-size:.95rem;font-weight:600;color:var(--muted);margin-bottom:14px}
+.proj{padding:18px 20px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.proj + .proj{margin-top:12px}
+.proj header{all:unset;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.proj h4{font-size:1rem;font-weight:600}
+.tag{font-size:.8rem;padding:2px 10px;border-radius:20px;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
+.tag.wip{color:var(--accent);border-color:var(--accent)}
+.proj p{margin-top:6px;color:var(--muted);font-size:.95rem}
+.stack{margin-top:10px;font-size:.85rem;color:var(--accent);font-weight:500}
 
-  .hero-badge{
-    position:absolute; top:52px; right:56px; z-index:4;
-    display:flex; align-items:center; gap:8px;
-    font-family:var(--mono); font-size:0.72rem; font-weight:500;
-    color:var(--white);
-    background:rgba(10,8,16,0.35);
-    border:1px solid rgba(255,255,255,0.18);
-    backdrop-filter:blur(6px);
-    padding:9px 16px;
-    border-radius:100px;
-  }
-  .hero-badge .pulse{width:8px; height:8px; border-radius:50%; background:var(--cyan); box-shadow:0 0 6px var(--cyan); animation:pulseDot 1.8s ease-in-out infinite;}
-  @keyframes pulseDot{0%,100%{opacity:1;} 50%{opacity:0.35;}}
+/* compétences */
+.skills{display:grid;gap:18px}
+.skills dt{font-weight:600;font-size:.95rem}
+.skills dd{color:var(--muted);font-size:.95rem}
 
-  .hero-email{
-    position:absolute; left:56px; bottom:36px; z-index:4;
-    font-family:var(--mono); font-size:0.82rem; color:var(--white);
-    opacity:0.9;
-  }
+/* certifications */
+.certs{list-style:none}
+.certs li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.certs li:first-child{padding-top:0}
+.certs li:last-child{border-bottom:none}
+.certs .n{font-weight:500}
+.certs .i{color:var(--muted);font-size:.92rem}
+.certs .new{font-size:.75rem;background:var(--accent);color:var(--on-accent);padding:2px 8px;border-radius:4px;margin-left:8px;font-weight:600;vertical-align:middle}
 
-  /* inner "frame" */
-  .frame{
-    position:relative;
-    margin-top:36px;
-    border:1px solid rgba(255,255,255,0.22);
-    border-radius:22px;
-    padding:28px 32px 26px;
-    background:rgba(10,8,16,0.18);
-    backdrop-filter:blur(2px);
-    z-index:2;
-  }
-  .corner{position:absolute; width:22px; height:22px; opacity:0.9;}
-  .corner.tl{top:-1px; left:-1px; border-top:2px solid var(--cyan); border-left:2px solid var(--cyan); border-radius:22px 0 0 0;}
-  .corner.tr{top:-1px; right:-1px; border-top:2px solid var(--cyan); border-right:2px solid var(--cyan); border-radius:0 22px 0 0;}
-  .corner.bl{bottom:-1px; left:-1px; border-bottom:2px solid var(--cyan); border-left:2px solid var(--cyan); border-radius:0 0 0 22px;}
-  .corner.br{bottom:-1px; right:-1px; border-bottom:2px solid var(--cyan); border-right:2px solid var(--cyan); border-radius:0 0 22px 0;}
+/* contact */
+.contact-list{list-style:none}
+.contact-list li{padding:6px 0}
+.contact-list span{display:inline-block;width:110px;color:var(--muted)}
+.contact-list a{color:var(--accent);text-decoration:none}
+.contact-list a:hover{text-decoration:underline}
 
-  .frame-top{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:8px;}
-  .frame-welcome{font-family:var(--mono); font-size:0.78rem; color:rgba(246,241,243,0.75);}
-  .frame-chip{
-    font-family:var(--mono); font-size:0.72rem; color:var(--white);
-    padding:7px 14px; border:1px solid rgba(255,255,255,0.25); border-radius:100px;
-  }
-
-  .frame-main{
-    display:grid;
-    grid-template-columns:1.15fr 1fr;
-    align-items:center;
-    gap:28px;
-    padding:26px 0 10px;
-    position:relative;
-  }
-  .frame-name{
-    font-family:var(--sans); font-weight:800;
-    font-size:clamp(2.4rem, 5.6vw, 4.6rem);
-    letter-spacing:-0.02em;
-    line-height:0.98;
-    color:var(--white);
-  }
-  .frame-role{
-    font-family:var(--mono); font-size:0.9rem; color:var(--cyan); margin-top:14px;
-  }
-  .frame-desc{margin-top:14px; color:rgba(246,241,243,0.78); font-size:0.94rem; max-width:420px;}
-
-  .hero-cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;}
-  .hcta{
-    font-family:var(--mono); font-size:0.8rem; padding:12px 22px; border-radius:100px;
-    border:1px solid rgba(255,255,255,0.3); color:var(--white);
-    transition:background .15s ease, color .15s ease, border-color .15s ease;
-  }
-  .hcta.primary{background:var(--white); color:#20050F; border-color:var(--white); font-weight:600;}
-  .hcta.primary:hover{background:var(--cyan); border-color:var(--cyan);}
-  .hcta:not(.primary):hover{border-color:var(--cyan); color:var(--cyan);}
-
-  /* hero artwork — original cybersecurity illustration, replaces avatar/terminal */
-  .hero-art{
-    position:relative;
-    aspect-ratio:1/1;
-    max-width:340px;
-    margin:0 auto;
-    display:flex; align-items:center; justify-content:center;
-    perspective:600px;
-    will-change:transform;
-  }
-  .hero-art .glow{
-    position:absolute; inset:6%;
-    background:radial-gradient(circle, rgba(63,232,220,0.35), rgba(226,59,94,0.18) 55%, transparent 75%);
-    filter:blur(18px);
-    border-radius:50%;
-    animation:glowPulse 5s ease-in-out infinite;
-  }
-  @keyframes glowPulse{0%,100%{opacity:0.55; transform:scale(0.96);} 50%{opacity:0.9; transform:scale(1.04);}}
-  .hero-art svg{position:relative; width:100%; height:100%;}
-  .ring-outer{transform-origin:50% 50%; animation:spin 18s linear infinite;}
-  .ring-outer.rev{animation-duration:26s; animation-direction:reverse;}
-  @keyframes spin{to{transform:rotate(360deg);}}
-  .particle{animation:drift 3.6s ease-in-out infinite;}
-  .particle:nth-child(2){animation-delay:.6s;}
-  .particle:nth-child(3){animation-delay:1.2s;}
-  .particle:nth-child(4){animation-delay:1.8s;}
-  @keyframes drift{0%,100%{opacity:0.25; transform:translateY(0);} 50%{opacity:1; transform:translateY(-6px);}}
-  @media (max-width:860px){ .hero-art{max-width:240px;} }
-
-  .scroll-note{
-    display:flex; align-items:center; gap:8px; margin-top:14px; justify-content:center;
-    font-family:var(--mono); font-size:0.72rem; color:rgba(246,241,243,0.7);
-  }
-  .scroll-note svg{width:18px; height:18px; color:var(--cyan);}
-
-  /* stat strip inside hero */
-  .stat-strip{
-    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
-    margin-top:22px; border-top:1px solid rgba(255,255,255,0.14); padding-top:20px;
-  }
-  .stat{text-align:center;}
-  .stat .num{font-family:var(--sans); font-weight:800; font-size:1.7rem; color:var(--white);}
-  .stat .lab{font-family:var(--mono); font-size:0.66rem; color:rgba(246,241,243,0.6); margin-top:2px;}
-  @media (max-width:640px){ .stat-strip{grid-template-columns:repeat(2,1fr); row-gap:16px;} }
-
-  .frame-bottom{
-    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
-    margin-top:22px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.14);
-  }
-  .explore-more{font-family:var(--mono); font-size:0.8rem; color:var(--white); display:flex; align-items:center; gap:6px;}
-  .explore-more:hover{color:var(--cyan);}
-  .follow-me{display:flex; align-items:center; gap:12px;}
-  .follow-me span{font-family:var(--mono); font-size:0.76rem; color:rgba(246,241,243,0.75);}
-  .social-icons{display:flex; gap:8px;}
-  .social-dot{
-    width:34px; height:34px; border-radius:50%;
-    background:rgba(255,255,255,0.08);
-    border:1px solid rgba(255,255,255,0.22);
-    display:flex; align-items:center; justify-content:center;
-    font-family:var(--mono); font-size:0.68rem; color:var(--white);
-    transition:background .15s ease, transform .15s ease;
-  }
-  .social-dot:hover{background:var(--cyan); color:#0A0810; transform:translateY(-2px);}
-
-  @media (max-width:860px){
-    .hero{margin:16px; padding:88px 24px 40px; border-radius:26px;}
-    .hero-badge{top:18px; right:18px; left:18px; justify-content:center;}
-    .hero-email{position:static; margin-top:28px; display:block;}
-    .frame-main{grid-template-columns:1fr;}
-  }
-
-  /* ================= GENERIC SECTIONS ================= */
-  section{padding:110px 0 10px; scroll-margin-top:70px;}
-  .eyebrow{
-    font-family:var(--mono); font-size:0.74rem; color:var(--cyan);
-    display:flex; align-items:center; gap:8px; margin-bottom:16px;
-  }
-  .eyebrow::before{content:''; width:16px; height:1px; background:var(--cyan);}
-  h2.h-title{
-    font-family:var(--sans); font-weight:700; font-size:clamp(1.8rem,3.4vw,2.6rem);
-    letter-spacing:-0.01em; margin-bottom:10px;
-  }
-  .h-sub{color:var(--muted); max-width:600px; margin-bottom:48px; font-size:0.98rem;}
-
-  /* about */
-  .about-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:48px; align-items:start;}
-  .about-grid p{color:#CDC1C7; max-width:600px;}
-  .about-grid p + p{margin-top:14px;}
-  .lang-card{
-    background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:24px;
-  }
-  .lang-card h3{font-family:var(--mono); font-size:0.76rem; color:var(--muted); margin-bottom:16px; font-weight:500;}
-  .lang-row{margin-bottom:14px;} .lang-row:last-child{margin-bottom:0;}
-  .lang-top{display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:6px;}
-  .lang-top .lvl{color:var(--muted); font-family:var(--mono); font-size:0.7rem;}
-  .bar{height:6px; background:var(--panel-2); border-radius:4px; overflow:hidden;}
-  .bar-fill{height:100%; background:linear-gradient(90deg, var(--cyan), var(--crimson)); border-radius:4px;}
-
-  /* quick-facts terminal strip */
-  .facts-panel{
-    margin-top:24px; background:#0D0710; border:1px solid var(--line); border-radius:14px;
-    padding:6px 0; overflow:hidden;
-  }
-  .fact-row{
-    display:flex; gap:10px; align-items:baseline; padding:10px 18px;
-    font-family:var(--mono); font-size:0.8rem; border-bottom:1px solid rgba(255,255,255,0.06);
-  }
-  .fact-row:last-child{border-bottom:none;}
-  .fact-row .fk{color:var(--cyan); flex-shrink:0;}
-  .fact-row .fc{color:#7C6E77; flex-shrink:0;}
-  .fact-row .fv{color:#DCD3D8;}
-
-  /* callout */
-  .callout{
-    margin-top:24px; padding:22px 24px; border-radius:16px;
-    background:rgba(226,59,94,0.08); border:1px solid rgba(226,59,94,0.3);
-  }
-  .callout .lab{font-family:var(--mono); font-size:0.7rem; color:var(--crimson); margin-bottom:8px; display:block;}
-  .callout p{color:#E9DEE2; font-size:0.92rem; max-width:none;}
-
-  /* github callout */
-  .gh-callout{
-    margin-top:32px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
-    padding:20px 24px; border-radius:16px; background:var(--panel); border:1px solid var(--line);
-  }
-  .gh-callout .l{font-family:var(--mono); font-size:0.72rem; color:var(--muted); margin-bottom:4px;}
-  .gh-callout .u{font-family:var(--mono); font-size:0.94rem; color:var(--cyan);}
-  .gh-callout .d{font-size:0.84rem; color:var(--muted); margin-top:2px;}
-  .gh-callout .arrow{font-family:var(--mono); color:var(--white);}
-
-  /* education */
-  .edu-list{margin-top:20px; display:flex; flex-direction:column; gap:14px;}
-  .edu-item{
-    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
-    padding:18px 22px; border-radius:14px; background:var(--panel); border:1px solid var(--line);
-  }
-  .edu-item .deg{font-weight:600; font-size:0.96rem;}
-  .edu-item .sch{font-family:var(--mono); font-size:0.76rem; color:var(--cyan); margin-top:4px;}
-  .edu-item .yr{font-family:var(--mono); font-size:0.76rem; color:var(--muted); white-space:nowrap;}
-  .edu-item .mention{font-family:var(--mono); font-size:0.68rem; color:var(--amber); margin-top:4px;}
-
-  /* skills */
-  .skill-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;}
-  .skill-card{
-    background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:24px;
-    transition:border-color .15s ease, transform .15s ease;
-  }
-  .skill-card:hover{border-color:var(--crimson); transform:translateY(-3px);}
-  .skill-card .emoji{font-size:1.6rem; margin-bottom:12px; display:block;}
-  .skill-card h3{font-family:var(--sans); font-weight:600; font-size:1rem; margin-bottom:12px;}
-  .chips{display:flex; flex-wrap:wrap; gap:7px;}
-  .chip{
-    font-size:0.75rem; color:#CDC1C7; border:1px solid var(--line);
-    padding:5px 10px; border-radius:100px; background:var(--panel-2);
-  }
-  @media (max-width:860px){ .skill-grid{grid-template-columns:1fr;} }
-
-  /* experience */
-  .timeline{position:relative; padding-left:34px;}
-  .timeline::before{content:''; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
-    background:linear-gradient(180deg, var(--cyan), var(--crimson));}
-  .tl-item{position:relative; padding-bottom:44px;}
-  .tl-item:last-child{padding-bottom:0;}
-  .tl-item::before{
-    content:''; position:absolute; left:-34px; top:4px; width:13px; height:13px; border-radius:50%;
-    background:var(--bg); border:2px solid var(--cyan);
-  }
-  .tl-item.primary::before{border-color:var(--crimson); box-shadow:0 0 0 4px rgba(226,59,94,0.15);}
-  .tl-head{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:baseline;}
-  .tl-head h3{font-family:var(--sans); font-weight:600; font-size:1.06rem;}
-  .tl-when{font-family:var(--mono); font-size:0.74rem; color:var(--muted); white-space:nowrap;}
-  .tl-org{color:var(--cyan); font-size:0.88rem; margin:4px 0 12px;}
-  .tl-item ul{padding-left:18px; color:#CDC1C7; font-size:0.94rem;}
-  .tl-item li{margin-bottom:7px;} .tl-item li::marker{color:var(--crimson);}
-  .tl-item p.desc{color:#CDC1C7; font-size:0.94rem; max-width:640px;}
-
-  .glance-row{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:44px 0;}
-  .glance{text-align:center; padding:22px; border-radius:16px; background:var(--panel); border:1px solid var(--line);}
-  .glance .num{font-family:var(--sans); font-weight:800; font-size:2rem; color:var(--cyan);}
-  .glance .lab{font-family:var(--mono); font-size:0.7rem; color:var(--muted); margin-top:4px;}
-  @media (max-width:640px){ .glance-row{grid-template-columns:1fr;} }
-
-  .tech-eyebrow{margin-top:24px;}
-  .tech-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
-  .tech-item{
-    font-family:var(--mono); font-size:0.78rem; color:#CDC1C7;
-    padding:12px 16px; border-radius:10px; background:var(--panel); border:1px solid var(--line);
-  }
-  @media (max-width:860px){ .tech-grid{grid-template-columns:1fr 1fr;} }
-  @media (max-width:560px){ .tech-grid{grid-template-columns:1fr;} }
-
-  /* projects */
-  .filter-tabs{display:flex; gap:10px; margin-bottom:32px;}
-  .filter-tabs button{
-    font-family:var(--mono); font-size:0.76rem; color:var(--muted);
-    background:transparent; border:1px solid var(--line); padding:9px 18px; border-radius:100px;
-    cursor:pointer; transition:border-color .15s ease, color .15s ease, background .15s ease;
-  }
-  .filter-tabs button.active{color:var(--white); border-color:var(--cyan); background:rgba(63,232,220,0.08);}
-
-  .proj-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:18px;}
-  .proj-card{
-    background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:24px;
-    position:relative; overflow:hidden; transition:transform .15s ease, border-color .15s ease;
-  }
-  .proj-card::before{content:''; position:absolute; top:0; left:0; right:0; height:3px;
-    background:linear-gradient(90deg, var(--crimson), var(--cyan));}
-  .proj-card:hover{transform:translateY(-3px); border-color:var(--cyan);}
-  .proj-meta{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;}
-  .proj-cat{font-family:var(--mono); font-size:0.66rem; color:var(--cyan);}
-  .proj-status{font-family:var(--mono); font-size:0.62rem; padding:3px 10px; border-radius:100px; white-space:nowrap;}
-  .proj-status.done{color:var(--cyan); border:1px solid rgba(63,232,220,0.4); background:rgba(63,232,220,0.08);}
-  .proj-status.wip{color:var(--amber); border:1px solid rgba(255,180,84,0.4); background:rgba(255,180,84,0.08);}
-  .readout{
-    font-family:var(--mono); font-size:0.7rem; color:#9E939A;
-    background:#0D0710; border:1px solid var(--line); border-radius:8px;
-    padding:10px 12px; margin-bottom:12px; white-space:pre-wrap; line-height:1.5;
-  }
-  .proj-card h3{font-family:var(--sans); font-weight:600; font-size:1rem; margin-bottom:8px;}
-  .proj-card p{font-size:0.88rem; color:#B9AEB4; margin-bottom:8px;}
-  .proj-outcome{font-size:0.82rem; color:var(--cyan); margin-bottom:14px;}
-  .proj-foot{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;}
-  .proj-stack{display:flex; flex-wrap:wrap; gap:6px; font-family:var(--mono); font-size:0.68rem; color:var(--cyan);}
-  .proj-stack span:not(:last-child)::after{content:' /'; color:#5A4E56;}
-  .proj-link{font-family:var(--mono); font-size:0.72rem; color:var(--white); border:1px solid var(--line); padding:5px 12px; border-radius:100px; white-space:nowrap;}
-  .proj-link:hover{border-color:var(--cyan); color:var(--cyan);}
-  .proj-link.soon{color:var(--muted); pointer-events:none;}
-  .proj-card.hidden{display:none;}
-  @media (max-width:860px){ .proj-grid{grid-template-columns:1fr;} }
-
-  /* certs */
-  .cert-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
-  .cert{display:flex; align-items:center; gap:14px;
-    padding:18px 22px; background:var(--panel); border:1px solid var(--line); border-radius:16px;}
-  .cert .ic{font-size:1.4rem; flex-shrink:0;}
-  .cert .name{font-size:0.92rem;}
-  .cert .issuer{font-family:var(--mono); font-size:0.7rem; color:var(--muted); margin-top:3px;}
-  @media (max-width:860px){ .cert-grid{grid-template-columns:1fr;} }
-
-  /* contact - bookend hero style */
-  .contact-card{
-    border-radius:32px; padding:56px; position:relative; overflow:hidden;
-    background:
-      radial-gradient(100% 130% at 15% 85%, rgba(63,232,220,0.14), transparent 55%),
-      linear-gradient(150deg, #7A1236 0%, #2A0A18 70%, #150910 100%);
-  }
-  .contact-card h2{font-size:clamp(1.9rem,4vw,2.7rem); font-weight:800; margin-bottom:10px;}
-  .contact-card > p{color:rgba(246,241,243,0.78); max-width:520px; margin-bottom:8px;}
-  .contact-card .tagline{font-family:var(--mono); font-size:0.78rem; color:var(--cyan); margin-bottom:32px; display:inline-block;}
-  .contact-grid2{display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:rgba(255,255,255,0.12); border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,0.12);}
-  .c-item{background:rgba(10,8,16,0.35); padding:20px; transition:background .15s ease;}
-  .c-item:hover{background:rgba(10,8,16,0.55);}
-  .c-item .ic{font-size:1.2rem; margin-bottom:8px;}
-  .c-item .k{font-family:var(--mono); font-size:0.66rem; color:rgba(246,241,243,0.55); margin-bottom:5px;}
-  .c-item .v{font-family:var(--mono); font-size:0.82rem; color:var(--white); word-break:break-word;}
-  @media (max-width:760px){ .contact-grid2{grid-template-columns:1fr 1fr;} }
-  @media (max-width:460px){ .contact-grid2{grid-template-columns:1fr;} }
-
-  footer{
-    font-family:var(--mono); font-size:0.72rem; color:#544A50;
-    padding:40px 0 60px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; text-align:center;
-  }
-
-  #toTop{
-    position:fixed; bottom:26px; right:26px; z-index:50;
-    width:46px; height:46px; border-radius:50%;
-    background:var(--panel); border:1px solid var(--line); color:var(--white);
-    font-size:1rem; cursor:pointer; opacity:0; pointer-events:none;
-    transition:opacity .2s ease, transform .2s ease, border-color .2s ease;
-  }
-  #toTop.show{opacity:1; pointer-events:auto;}
-  #toTop:hover{border-color:var(--cyan); transform:translateY(-2px);}
-
-  @media (prefers-reduced-motion: reduce){
-    *{animation:none !important; transition:none !important;}
-    html{scroll-behavior:auto;}
-  }
-  a:focus-visible, button:focus-visible{outline:2px solid var(--cyan); outline-offset:2px;}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<div class="topnav">
-  <div class="logo">// <span>CHAIMA.CHARIF.SEC</span></div>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <a class="gh-btn" href="https://github.com/C-Charif" target="_blank" rel="noopener">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9 L15 15 M15 9 L9 15"/></svg>
-    GitHub
-  </a>
-</div>
-
-<section class="hero" id="home">
-  <div class="hero-topleft">
-    <div class="big">SECURITY</div>
-    <div class="small">PORTFOLIO</div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Chaima Charif</a>
+    <nav aria-label="Navigation principale">
+      <a href="#experience">Expérience</a>
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
+</header>
 
-  <div class="hero-badge">
-    <span class="pulse"></span>
-    OPEN TO OPPORTUNITIES // SOC · OT-ICS · PENTEST
-  </div>
-
-  <div class="wrap" style="padding:0;">
-    <div class="frame">
-      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-
-      <div class="frame-top">
-        <span class="frame-welcome">Welcome to my portfolio</span>
-        <span class="frame-chip">FSTG Marrakech · SIT</span>
-      </div>
-
-      <div class="frame-main">
-        <div>
-          <h1 class="frame-name">CHAIMA<br>CHARIF</h1>
-          <div class="frame-role">Cybersecurity Engineering Student — Offensive &amp; Defensive Security · CTF Player &amp; Organizer · Full-Stack Developer</div>
-          <div class="frame-desc">Marrakech, Morocco — available for remote / relocation.</div>
-
-          <div class="hero-cta-row">
-            <a class="hcta primary" href="#projects">View my work</a>
-            <a class="hcta" href="#contact">Get in touch</a>
-          </div>
-        </div>
-
-        <div>
-          <div class="hero-art">
-            <div class="glow"></div>
-            <svg viewBox="0 0 200 200" role="img" aria-labelledby="heroArtTitle">
-              <title id="heroArtTitle">Shield and padlock illustration surrounded by circuit traces, representing layered cyber defense</title>
-              <defs>
-                <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#E23B5E"/>
-                  <stop offset="100%" stop-color="#7A1236"/>
-                </linearGradient>
-              </defs>
-              <g class="ring-outer">
-                <circle cx="100" cy="100" r="92" fill="none" stroke="#3FE8DC" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 10"/>
-              </g>
-              <g class="ring-outer rev">
-                <circle cx="100" cy="100" r="76" fill="none" stroke="#E23B5E" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="2 8"/>
-              </g>
-              <g stroke="rgba(246,241,243,0.28)" stroke-width="1" fill="none">
-                <path d="M100 8 L100 28"/>
-                <path d="M100 192 L100 172"/>
-                <path d="M8 100 L28 100"/>
-                <path d="M192 100 L172 100"/>
-                <path d="M35 35 L50 50"/>
-                <path d="M165 35 L150 50"/>
-                <path d="M35 165 L50 150"/>
-                <path d="M165 165 L150 150"/>
-              </g>
-              <g fill="#3FE8DC">
-                <circle class="particle" cx="100" cy="14" r="2.6"/>
-                <circle class="particle" cx="14" cy="100" r="2.6"/>
-                <circle class="particle" cx="186" cy="100" r="2.6"/>
-                <circle class="particle" cx="100" cy="186" r="2.6"/>
-              </g>
-              <path d="M100 42 L142 58 V96 C142 126 124 148 100 158 C76 148 58 126 58 96 V58 Z" fill="url(#shieldGrad)" stroke="#3FE8DC" stroke-width="1.6"/>
-              <g transform="translate(100,102)">
-                <rect x="-14" y="-4" width="28" height="22" rx="4" fill="#F6F1F3"/>
-                <path d="M-8 -4 V-12 a8 8 0 0 1 16 0 V-4" fill="none" stroke="#F6F1F3" stroke-width="3.4"/>
-                <circle cx="0" cy="8" r="3" fill="#7A1236"/>
-              </g>
-            </svg>
-          </div>
-          <div class="scroll-note">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4 Q16 8 12 12 Q8 16 12 20"/></svg>
-            <span>Scroll to explore</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="stat-strip">
-        <div class="stat"><div class="num">12+</div><div class="lab">PROJECTS</div></div>
-        <div class="stat"><div class="num">4</div><div class="lab">CERTIFICATIONS</div></div>
-        <div class="stat"><div class="num">3</div><div class="lab">CTF EVENTS</div></div>
-        <div class="stat"><div class="num">3</div><div class="lab">LANGUAGES</div></div>
-      </div>
-
-      <div class="frame-bottom">
-        <a class="explore-more" href="#about">EXPLORE MORE →</a>
-        <div class="follow-me">
-          <span>Follow me</span>
-          <div class="social-icons">
-            <a class="social-dot" href="https://www.linkedin.com/in/charif-chaima-28552434b" target="_blank" rel="noopener" title="LinkedIn">in</a>
-            <a class="social-dot" href="https://github.com/C-Charif" target="_blank" rel="noopener" title="GitHub">gh</a>
-            <a class="social-dot" href="mailto:c.charif1407@uca.ac.ma" title="Email">@</a>
-          </div>
-        </div>
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Chaima Charif</h1>
+      <p class="role">Élève-ingénieure en cybersécurité · Blue team, OT/ICS, GRC</p>
+      <p class="lead">Je travaille sur la détection (SIEM, IDS), la sécurité réseau et la sécurité des systèmes industriels. J’ai réalisé un audit de maturité IEC 62443 chez Ciments du Maroc et je viens d’obtenir la certification ISO/IEC 27001:2022 Information Security Associate.</p>
+      <span class="status">Recherche un stage de fin d’études (PFE) à partir de février 2027</span>
+      <div class="actions">
+        <a class="btn primary" href="CHARIF_Chaima_CV_PFE2027.pdf" download>Télécharger mon CV</a>
+        <a class="btn ghost" href="#contact">Me contacter</a>
       </div>
     </div>
   </div>
 
-  <div class="hero-email">c.charif1407@uca.ac.ma</div>
-</section>
-
-<main class="wrap">
-
-  <section id="about">
-    <div class="eyebrow">01 · about</div>
-    <h2 class="h-title">Who I Am</h2>
-    <p class="h-sub">What I work on, and where it started.</p>
-
-    <div class="about-grid">
+  <section id="profil">
+    <div class="wrap row">
+      <h2>Profil</h2>
       <div>
-        <p>I'm a cybersecurity engineering student at FSTG Marrakech, in the Security Information Technologies (SIT) program. My work spans both the offensive and defensive sides of security — from deploying enterprise-grade SIEM systems to building and analyzing malware in controlled environments.</p>
-        <p>I co-organize and compete in CTF competitions through the CSC Club, where I design challenges covering web exploitation, cryptography, OSINT and forensics. I've also presented cybersecurity workshops to help junior students understand attack vectors and defense strategies.</p>
-        <p>My dev skills complement my security background: I build full-stack applications, mobile apps and DevOps pipelines — giving me a real-world attacker's perspective when writing code.</p>
-
-        <div class="callout">
-          <span class="lab">// what I'm looking for</span>
-          <p>Open to SOC analysis, OT/ICS security, network security, or offensive security roles — based in Marrakech, available remotely or on-site.</p>
-        </div>
-
-        <div class="gh-callout">
-          <div>
-            <div class="l">GITHUB PROFILE</div>
-            <div class="u">github.com/C-Charif</div>
-            <div class="d">Source code for projects &amp; labs</div>
-          </div>
-          <a class="arrow" href="https://github.com/C-Charif" target="_blank" rel="noopener">→</a>
-        </div>
-      </div>
-
-      <div>
-        <div class="lang-card">
-          <h3>LANGUAGES</h3>
-          <div class="lang-row">
-            <div class="lang-top"><span>Arabic</span><span class="lvl">Native</span></div>
-            <div class="bar"><div class="bar-fill" style="width:100%"></div></div>
-          </div>
-          <div class="lang-row">
-            <div class="lang-top"><span>English</span><span class="lvl">B2</span></div>
-            <div class="bar"><div class="bar-fill" style="width:75%"></div></div>
-          </div>
-          <div class="lang-row">
-            <div class="lang-top"><span>French</span><span class="lvl">B1</span></div>
-            <div class="bar"><div class="bar-fill" style="width:55%"></div></div>
-          </div>
-        </div>
-
-        <div class="facts-panel">
-          <div class="fact-row"><span class="fc">$</span><span class="fk">whoami</span></div>
-          <div class="fact-row"><span class="fc">›</span><span class="fv">Chaima Charif — Cybersecurity Engineering Student (SIT)</span></div>
-          <div class="fact-row"><span class="fc">$</span><span class="fk">status</span></div>
-          <div class="fact-row"><span class="fc">›</span><span class="fv">● Open to opportunities — SOC / OT-ICS / Pentest</span></div>
-          <div class="fact-row"><span class="fc">$</span><span class="fk">skills --top</span></div>
-          <div class="fact-row"><span class="fc">›</span><span class="fv">Pentest · SIEM · pfSense · CTF · Python · Linux</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="edu-list">
-      <div class="edu-item">
-        <div>
-          <div class="deg">Engineering Cycle · SIT (Security Information Technologies)</div>
-          <div class="sch">FSTG Marrakech</div>
-        </div>
-        <div class="yr">2024 → Present</div>
-      </div>
-      <div class="edu-item">
-        <div>
-          <div class="deg">DEUG · Mathematics &amp; Computer Science</div>
-          <div class="sch">FS Ben Msick, Casablanca</div>
-        </div>
-        <div class="yr">2022 → 2024</div>
-      </div>
-      <div class="edu-item">
-        <div>
-          <div class="deg">Baccalauréat · Mathematics (Option A)</div>
-          <div class="sch">Lycée Errachdi, Boujdour</div>
-          <div class="mention">Mention Bien</div>
-        </div>
-        <div class="yr">2022</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="eyebrow">skills</div>
-    <h2 class="h-title">Technical skills</h2>
-    <p class="h-sub">Grouped by how they get used — security, development, and the infrastructure underneath it all.</p>
-
-    <div class="skill-grid">
-      <div class="skill-card">
-        <span class="emoji">🛡️</span>
-        <h3>Security</h3>
-        <div class="chips">
-          <span class="chip">Penetration Testing</span>
-          <span class="chip">SIEM · Wazuh</span>
-          <span class="chip">OSINT</span>
-          <span class="chip">CTF</span>
-          <span class="chip">Network Security</span>
-          <span class="chip">SCADA / ICS</span>
-          <span class="chip">Malware Analysis</span>
-          <span class="chip">Forensics</span>
-          <span class="chip">Metasploit</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <span class="emoji">💻</span>
-        <h3>Development</h3>
-        <div class="chips">
-          <span class="chip">Python</span>
-          <span class="chip">Java</span>
-          <span class="chip">PHP · Laravel</span>
-          <span class="chip">React</span>
-          <span class="chip">Node.js</span>
-          <span class="chip">C</span>
-          <span class="chip">Android</span>
-          <span class="chip">WordPress</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <span class="emoji">⚙️</span>
-        <h3>Infrastructure &amp; DevOps</h3>
-        <div class="chips">
-          <span class="chip">Proxmox</span>
-          <span class="chip">Linux Admin</span>
-          <span class="chip">Windows Server</span>
-          <span class="chip">pfSense Firewall</span>
-          <span class="chip">GitLab CI/CD</span>
-          <span class="chip">Docker</span>
-          <span class="chip">Active Directory</span>
-        </div>
+        <p>Élève-ingénieure en cycle Security &amp; Information Technologies (SIT) à la FSTG Marrakech, Université Cadi Ayyad, basée à Marrakech.</p>
+        <p>Mon parcours combine trois axes : la défense (supervision SIEM, détection d’intrusions, segmentation réseau), la sécurité industrielle (IEC 62443, modèle de Purdue, Modbus, MITRE ATT&amp;CK for ICS) et la gouvernance des risques (ISO/IEC 27001, EBIOS RM, ISO 19011).</p>
+        <p class="muted">Langues : arabe (langue maternelle), français (courant), anglais (B2).</p>
       </div>
     </div>
   </section>
 
   <section id="experience">
-    <div class="eyebrow">03 · experience</div>
-    <h2 class="h-title">My Journey</h2>
-    <p class="h-sub">Internship, lab work, and community involvement — most recent first.</p>
-
-    <div class="timeline">
-      <div class="tl-item primary">
-        <div class="tl-head"><h3>OT/ICS Cybersecurity Intern (PFA)</h3><span class="tl-when">Jul – Aug 2026</span></div>
-        <div class="tl-org">Ciments du Maroc — Heidelberg Materials · Marrakech</div>
-        <ul>
-          <li>Conducted an OT/ICS cybersecurity maturity audit of the raw grinding line's Siemens SIMATIC PCS7/CEMAT DCS against IEC 62443, following an ISO 19011 four-phase methodology.</li>
-          <li>Designed a 24-criterion maturity assessment (FR1–FR7 + organizational domains) with automated scoring; led operator interviews and on-site technical review.</li>
-          <li>Built and tested a custom Python-based Modbus PLC simulator with integrated intrusion-detection logging, demonstrating an unauthenticated protocol-write exploit on a simulated grinding-line register.</li>
-          <li>Mapped the exploitation scenario to MITRE ATT&CK for ICS.</li>
-          <li>Delivered a full audit report with radar-chart gap analysis and a prioritized remediation roadmap.</li>
-        </ul>
+    <div class="wrap row">
+      <h2>Expérience</h2>
+      <div>
+        <div class="item">
+          <h3>Stagiaire cybersécurité OT/ICS (PFA)</h3>
+          <p class="meta">Ciments du Maroc, Marrakech · juillet – août 2026</p>
+          <ul>
+            <li>Audit de maturité cybersécurité de la ligne de broyage cru (DCS Siemens PCS7/CEMAT) selon l’IEC 62443.</li>
+            <li>Conception d’une grille de 24 critères (FR1–FR7) sur une échelle de maturité de 0 à 5.</li>
+            <li>Entretiens avec les opérateurs, revue technique sur site, analyse des politiques de sécurité.</li>
+            <li>Livrables : rapport d’audit, analyse d’écarts, plan d’action priorisé.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <h3>Vie associative, CSC Club</h3>
+          <p class="meta">FSTG Marrakech · 2025</p>
+          <ul>
+            <li>Responsable administrative de l’organisation d’un CTF : cahier des charges, comptes rendus, coordination avec la direction.</li>
+            <li>Animatrice d’un atelier d’initiation à la cybersécurité.</li>
+            <li>Participation à 3 compétitions CTF : MACC, PicoCTF, ST4F1IT.</li>
+          </ul>
+        </div>
       </div>
-      <div class="tl-item">
-        <div class="tl-head"><h3>Responsable administrative — événement CTF</h3><span class="tl-when">2025</span></div>
-        <div class="tl-org">Computer Science Club, FSTG Marrakech</div>
-        <p class="desc">Pilotage administratif complet d'un projet d'organisation de CTF — rédaction du cahier des charges, animation et compte-rendu des réunions (PVs), coordination entre les membres et la direction.</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-head"><h3>Présentatrice atelier cybersécurité</h3><span class="tl-when">2025</span></div>
-        <div class="tl-org">Computer Science Club, FSTG</div>
-        <p class="desc">Conception et animation d'un atelier d'introduction à la cybersécurité — paysage des menaces, vecteurs d'attaque (MITM, phishing, SQLi) et stratégies de défense.</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-head"><h3>CTF Competitor — 3 compétitions</h3><span class="tl-when">2025 – 2026</span></div>
-        <div class="tl-org">MACC CTF (SecDOJO &amp; DGSSI) · PicoCTF · ST4F1IT CTF</div>
-        <p class="desc">Participation certifiée à trois compétitions CTF nationales et internationales — cryptographie, reverse engineering, exploitation web et forensics réseau. Certificat : ST4F1IT CTF (équipe Sh4dowcrypt).</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-head"><h3>Lab cybersécurité — Proxmox (Faculté)</h3><span class="tl-when">2024 – 2025</span></div>
-        <div class="tl-org">Infrastructure Faculté · FSTG Marrakech</div>
-        <p class="desc">Déploiement et gestion d'un lab cybersécurité sur cluster Proxmox — VMs isolées pour scénarios offensifs/défensifs, configuration pfSense et pratique hands-on continue.</p>
-      </div>
-    </div>
-
-    <div class="glance-row">
-      <div class="glance"><div class="num">3</div><div class="lab">CTFs COMPETED</div></div>
-      <div class="glance"><div class="num">12+</div><div class="lab">PROJECTS BUILT</div></div>
-      <div class="glance"><div class="num">4</div><div class="lab">CERTIFICATIONS</div></div>
-    </div>
-
-    <div class="eyebrow tech-eyebrow">// red team — techniques pratiquées</div>
-    <div class="tech-grid">
-      <div class="tech-item">MAC Flooding &amp; ARP Spoofing</div>
-      <div class="tech-item">Network Recon — Nmap, Netdiscover</div>
-      <div class="tech-item">Metasploit — Android &amp; Post-Exploitation</div>
-      <div class="tech-item">Dictionary &amp; Brute Force Attacks</div>
-      <div class="tech-item">Rainbow Table Attacks</div>
-      <div class="tech-item">Phishing Simulation — Blackeye, GoPhish</div>
-      <div class="tech-item">OSINT Gathering &amp; Footprinting</div>
-      <div class="tech-item">Web Exploitation — SQLi, XSS, LFI</div>
-      <div class="tech-item">pfSense Firewall — Config &amp; Rules</div>
     </div>
   </section>
 
-  <section id="projects">
-    <div class="eyebrow">02 · projects</div>
-    <h2 class="h-title">What I've Built</h2>
-    <p class="h-sub">Repositories live on my GitHub profile — exact repo links coming soon for each card below.</p>
+  <section id="projets">
+    <div class="wrap row">
+      <h2>Projets</h2>
+      <div>
+        <div class="group">
+          <h3>Cybersécurité et réseau</h3>
 
-    <div class="filter-tabs" id="filterTabs">
-      <button class="active" data-filter="all">All</button>
-      <button data-filter="done">Completed</button>
-      <button data-filter="wip">In Progress</button>
+          <article class="proj">
+            <header><h4>Laboratoire SOC avec Wazuh</h4><span class="tag">Terminé</span></header>
+            <p>Déploiement d’un SIEM Wazuh avec règles de détection personnalisées, tableaux de bord Kibana et alertes en temps réel. 12 intrusions simulées détectées.</p>
+            <div class="stack">Wazuh · Kibana · Linux</div>
+          </article>
+
+          <article class="proj">
+            <header><h4>Architecture sécurisée pfSense, OpenVPN et Suricata</h4><span class="tag">Terminé</span></header>
+            <p>Segmentation LAN/DMZ/WAN, filtrage et supervision des logs, VPN client-to-site avec PKI, détection et prévention d’intrusions.</p>
+            <div class="stack">pfSense · OpenVPN · Suricata</div>
+          </article>
+
+          <article class="proj">
+            <header><h4>Démonstrateur Modbus avec détection d’intrusion</h4><span class="tag">Terminé</span></header>
+            <p>Simulateur d’automate avec journalisation IDS, aligné sur l’IEC 62443 et MITRE ATT&amp;CK for ICS.</p>
+            <div class="stack">Python · Modbus · Wireshark</div>
+          </article>
+
+          <article class="proj">
+            <header><h4>Sécurité SCADA et réseaux industriels</h4><span class="tag">Terminé</span></header>
+            <p>Environnement SCADA/ICS simulé : architecture réseau, communication PLC–SCADA, contrôles de base.</p>
+            <div class="stack">SCADA · ICS</div>
+          </article>
+
+          <article class="proj">
+            <header><h4>Pipeline DevSecOps augmentée par IA, projet InvoicePay</h4><span class="tag wip">En cours</span></header>
+            <p>Module Sécurité des applications et des services : conception et mise en œuvre d’une pipeline pour applications Python (FastAPI, Django, Flask), appliquée à InvoicePay (FastAPI, Flutter, équipe de 4).</p>
+            <div class="stack">FastAPI · GitLab CI/CD · Docker</div>
+          </article>
+
+          <article class="proj">
+            <header><h4>Laboratoire de cybersécurité sur cluster Proxmox</h4><span class="tag">Terminé</span></header>
+            <p>3 machines virtuelles isolées derrière un pare-feu pfSense (CentOS, Ubuntu Server) sur l’infrastructure de la faculté.</p>
+            <div class="stack">Proxmox · pfSense · Linux</div>
+          </article>
+
+          <article class="proj">
+            <header><h4>Administration réseau Windows Server 2019</h4><span class="tag">Terminé</span></header>
+            <p>Environnement d’entreprise avec annuaire Active Directory, DNS et DHCP.</p>
+            <div class="stack">Active Directory · DNS · DHCP</div>
+          </article>
+        </div>
+
+        <div class="group">
+          <h3>Développement</h3>
+
+          <article class="proj">
+            <header><h4>Gestion de présence par reconnaissance faciale</h4><span class="tag">Terminé</span></header>
+            <p>Reconnaissance faciale (FastAPI), tableau de bord web React/PostgreSQL et application mobile Flutter.</p>
+            <div class="stack">Python · OpenCV · Flutter · Spring Boot</div>
+          </article>
+
+          <article class="proj">
+            <header><h4>KotbiHousing, application de location de logements</h4><span class="tag">Terminé</span></header>
+            <p>Application web de recherche et de gestion de logements à louer.</p>
+            <div class="stack">Spring Boot · React</div>
+          </article>
+
+          <article class="proj">
+            <header><h4>Classification de données médicales par machine learning</h4><span class="tag">Terminé</span></header>
+            <p>Pipeline de classification (94,2 % de précision), modélisation UML, tableau de bord React.</p>
+            <div class="stack">Python · React · Scrum</div>
+          </article>
+
+          <article class="proj">
+            <header><h4>Application Android des restaurants de Marrakech</h4><span class="tag">Terminé</span></header>
+            <p>Liste et détails des restaurants, tableau de bord administrateur, authentification, chatbot de recommandation.</p>
+            <div class="stack">Java · Android SDK</div>
+          </article>
+        </div>
+
+        <p class="muted" style="margin-top:28px">Le code source est disponible sur <a href="https://github.com/C-Charif" target="_blank" rel="noopener" style="color:var(--accent)">github.com/C-Charif</a>.</p>
+      </div>
     </div>
+  </section>
 
-    <div class="proj-grid" id="projGrid">
-
-      <div class="proj-card" data-status="done">
-        <div class="proj-meta"><span class="proj-cat">DEFENSE · SIEM/SOC</span><span class="proj-status done">COMPLETED</span></div>
-        <div class="readout">ALERTS: 247 · THREATS: 12</div>
-        <h3>Wazuh SOC Lab — SIEM Deployment</h3>
-        <p>Deployed a full Wazuh SIEM platform with custom detection rules, Kibana dashboards and real-time threat alerting on a virtualized network.</p>
-        <div class="proj-outcome">↳ Detected 12 simulated intrusions in first test run</div>
-        <div class="proj-foot">
-          <div class="proj-stack"><span>Wazuh</span><span>ELK</span><span>Kibana</span><span>Linux</span></div>
-          <a class="proj-link" href="https://github.com/C-Charif" target="_blank" rel="noopener">View</a>
-        </div>
-      </div>
-
-      <div class="proj-card" data-status="done">
-        <div class="proj-meta"><span class="proj-cat">OFFENSIVE · MALWARE ANALYSIS</span><span class="proj-status done">COMPLETED</span></div>
-        <div class="readout">$ python3 ransomware.py --target ./sandbox
-[*] AES-256 key generated
-[+] 342 files encrypted</div>
-        <h3>Ransomware Éducatif — Python</h3>
-        <p>Educational ransomware built in Python using AES-256 encryption to understand attack mechanics, propagation paths and how to design effective IR playbooks.</p>
-        <div class="proj-outcome">↳ Documented 3 evasion techniques</div>
-        <div class="proj-foot">
-          <div class="proj-stack"><span>Python</span><span>AES-256</span><span>Cryptography</span></div>
-          <a class="proj-link" href="https://github.com/C-Charif" target="_blank" rel="noopener">View</a>
-        </div>
-      </div>
-
-      <div class="proj-card" data-status="done">
-        <div class="proj-meta"><span class="proj-cat">OFFENSIVE · PENTEST</span><span class="proj-status done">COMPLETED</span></div>
-        <div class="readout">msf6 > use exploit/multi/handler
-[*] Payload: android/meterpreter
-[+] Session 1 opened</div>
-        <h3>Android Security — Metasploit Lab</h3>
-        <p>Practical security lab targeting Android devices using Metasploit Framework — payload generation, reverse shell, post-exploitation analysis and mitigations.</p>
-        <div class="proj-outcome">↳ Full exploit chain documented with mitigations</div>
-        <div class="proj-foot">
-          <div class="proj-stack"><span>Metasploit</span><span>Android</span><span>Kali Linux</span></div>
-          <a class="proj-link" href="https://github.com/C-Charif" target="_blank" rel="noopener">View</a>
-        </div>
-      </div>
-
-      <div class="proj-card" data-status="done">
-        <div class="proj-meta"><span class="proj-cat">INDUSTRIAL · ICS/SCADA</span><span class="proj-status done">COMPLETED</span></div>
-        <div class="readout">SCADA NETWORK MAP · 3 ZONES</div>
-        <h3>SCADA Security — Réseaux Industriels</h3>
-        <p>Deep-dive research on industrial control system vulnerabilities — threat modeling, attack simulation and security recommendations for critical infrastructure.</p>
-        <div class="proj-outcome">↳ Simulation of an industrial environment</div>
-        <div class="proj-foot">
-          <div class="proj-stack"><span>SCADA</span><span>ICS</span><span>Threat Modeling</span></div>
-          <a class="proj-link" href="https://github.com/C-Charif" target="_blank" rel="noopener">View</a>
-        </div>
-      </div>
-
-      <div class="proj-card" data-status="done">
-        <div class="proj-meta"><span class="proj-cat">NETWORK · SYSADMIN</span><span class="proj-status done">COMPLETED</span></div>
-        <div class="readout">WINDOWS SERVER 2019
-✓ Active Directory · DNS/DHCP · GPO
-UBUNTU SERVER
-✓ Apache2 · UFW · SSH Hardening</div>
-        <h3>Windows Server 2019 — Network Admin</h3>
-        <p>Corporate network design on Windows Server 2019 and Ubuntu — Active Directory, DNS, DHCP, full administration documentation.</p>
-        <div class="proj-outcome">↳ Full administration</div>
-        <div class="proj-foot">
-          <div class="proj-stack"><span>Win Server</span><span>Ubuntu</span><span>Active Dir</span><span>GPO</span></div>
-          <a class="proj-link" href="https://github.com/C-Charif" target="_blank" rel="noopener">View</a>
-        </div>
-      </div>
-
-      <div class="proj-card" data-status="done">
-        <div class="proj-meta"><span class="proj-cat">AI · MACHINE LEARNING</span><span class="proj-status done">COMPLETED</span></div>
-        <div class="readout">MODEL ACCURACY: 94.2%</div>
-        <h3>Cancer Classification — ML</h3>
-        <p>Machine learning pipeline for medical data classification using Python. Built with Agile Scrum methodology, UML modeling and a React dashboard.</p>
-        <div class="proj-outcome">↳ 94.2% accuracy on validation dataset</div>
-        <div class="proj-foot">
-          <div class="proj-stack"><span>Python</span><span>Scikit-learn</span><span>React</span><span>Scrum</span></div>
-          <a class="proj-link" href="https://github.com/C-Charif" target="_blank" rel="noopener">View</a>
-        </div>
-      </div>
-
-      <div class="proj-card" data-status="done">
-        <div class="proj-meta"><span class="proj-cat">WEB · E-COMMERCE</span><span class="proj-status done">COMPLETED</span></div>
-        <div class="readout">WORDPRESS · WOOCOMMERCE
-HOME · SHOP · CART · CHECKOUT
-✓ Responsive · SEO · Payments</div>
-        <h3>WordPress E-Commerce Website</h3>
-        <p>Full e-commerce website built on WordPress with WooCommerce — product management and payment integration.</p>
-        <div class="proj-outcome">↳ Full product catalog + payment gateway integrated</div>
-        <div class="proj-foot">
-          <div class="proj-stack"><span>WordPress</span><span>WooCommerce</span><span>PHP</span><span>CSS</span></div>
-          <a class="proj-link" href="https://github.com/C-Charif" target="_blank" rel="noopener">View</a>
-        </div>
-      </div>
-
-      <div class="proj-card" data-status="done">
-        <div class="proj-meta"><span class="proj-cat">DEV · PYTHON GAME</span><span class="proj-status done">COMPLETED</span></div>
-        <div class="readout">🐍 SNAKE · Turtle
-SCORE: 042</div>
-        <h3>Snake Game — Python / Turtle</h3>
-        <p>Classic Snake game implemented in Python using Turtle Graphics — smooth controls, score tracking, collision detection and progressive difficulty.</p>
-        <div class="proj-outcome">↳ Clean OOP architecture · Turtle graphics</div>
-        <div class="proj-foot">
-          <div class="proj-stack"><span>Python</span><span>Turtle</span><span>OOP</span></div>
-          <a class="proj-link" href="https://github.com/C-Charif" target="_blank" rel="noopener">View</a>
-        </div>
-      </div>
-
-      <div class="proj-card" data-status="done">
-        <div class="proj-meta"><span class="proj-cat">MOBILE · ANDROID</span><span class="proj-status done">COMPLETED</span></div>
-        <div class="readout">RESTAURANT MANAGER
-ORDERS · TABLES · STOCK</div>
-        <h3>Restaurant Management — Android</h3>
-        <p>Full Android application for restaurant operations — order management, table tracking, inventory and staff scheduling, backed by Firebase real-time database.</p>
-        <div class="proj-outcome">↳ Real-time sync across 5+ staff devices</div>
-        <div class="proj-foot">
-          <div class="proj-stack"><span>Java</span><span>Android</span><span>Firebase</span></div>
-          <a class="proj-link" href="https://github.com/C-Charif" target="_blank" rel="noopener">View</a>
-        </div>
-      </div>
-
-      <div class="proj-card" data-status="wip">
-        <div class="proj-meta"><span class="proj-cat">DEVOPS · WEB</span><span class="proj-status wip">IN PROGRESS</span></div>
-        <div class="readout">build · compile     PASSED ✓
-test · coverage 87% PASSED ✓
-docker · containerize WIP…
-deploy · production  PENDING</div>
-        <h3>Rental App — CI/CD Pipeline</h3>
-        <p>Airbnb-style property rental platform with a complete GitLab CI/CD pipeline, Docker containerization and automated deployments.</p>
-        <div class="proj-outcome">⚙ En cours — 87% test coverage target</div>
-        <div class="proj-foot">
-          <div class="proj-stack"><span>GitLab CI</span><span>Docker</span><span>Laravel</span></div>
-          <span class="proj-link soon">Coming soon</span>
-        </div>
-      </div>
-
-      <div class="proj-card" data-status="wip">
-        <div class="proj-meta"><span class="proj-cat">INFRASTRUCTURE · VIRT</span><span class="proj-status wip">IN PROGRESS</span></div>
-        <div class="readout">PROXMOX CLUSTER · 3 NODES
-NODE-01 ● ONLINE  NODE-02 ● ONLINE  NODE-03 ◐ WIP
-8 VMs · pfSense · HA · Snapshots</div>
-        <h3>Proxmox Cybersecurity Lab — FSTG</h3>
-        <p>Déploiement d'un lab cybersécurité sur le cluster Proxmox de la faculté — VMs isolées Kali Linux, pfSense, HA et snapshots automatiques pour scénarios offensifs/défensifs.</p>
-        <div class="proj-outcome">⚙ En cours — pfSense + 8 VMs configurées</div>
-        <div class="proj-foot">
-          <div class="proj-stack"><span>Proxmox</span><span>pfSense</span><span>KVM</span><span>HA</span></div>
-          <span class="proj-link soon">Coming soon</span>
-        </div>
-      </div>
-
-      <div class="proj-card" data-status="wip">
-        <div class="proj-meta"><span class="proj-cat">AI · COMPUTER VISION</span><span class="proj-status wip">IN PROGRESS</span></div>
-        <div class="readout">FACE DETECTED ✓
-CONFIDENCE: 98.7%</div>
-        <h3>AI Attendance — Face Recognition</h3>
-        <p>Web &amp; mobile student attendance system using computer vision and facial recognition for automated presence logging.</p>
-        <div class="proj-outcome">⚙ En cours — 98.7% accuracy cible</div>
-        <div class="proj-foot">
-          <div class="proj-stack"><span>Python</span><span>OpenCV</span><span>Mobile</span><span>Web</span></div>
-          <span class="proj-link soon">Coming soon</span>
-        </div>
-      </div>
-
+  <section id="competences">
+    <div class="wrap row">
+      <h2>Compétences</h2>
+      <dl class="skills">
+        <div><dt>Blue team</dt><dd>Wazuh (SIEM), Kibana, Suricata IDS/IPS, analyse de logs et d’alertes, Wireshark</dd></div>
+        <div><dt>Réseau et systèmes</dt><dd>pfSense, OpenVPN, DMZ, iptables, Nmap, Active Directory, Linux, Windows Server, Proxmox</dd></div>
+        <div><dt>OT/ICS</dt><dd>IEC 62443, modèle de Purdue, Modbus/S7comm, MITRE ATT&amp;CK for ICS</dd></div>
+        <div><dt>Gouvernance et risques</dt><dd>ISO/IEC 27001:2022 (SMSI, appréciation et traitement des risques, audit interne), EBIOS RM, ISO 19011</dd></div>
+        <div><dt>Développement et outils</dt><dd>Python, Java, React, Flutter, Spring Boot, Docker, GitLab CI/CD</dd></div>
+      </dl>
     </div>
   </section>
 
   <section id="certifications">
-    <div class="eyebrow">certifications</div>
-    <h2 class="h-title">Certifications</h2>
-    <p class="h-sub">Formal credentials earned alongside coursework.</p>
-    <div class="cert-grid">
-      <div class="cert"><span class="ic">🛡️</span><div><div class="name">Introduction to Cybersecurity</div><div class="issuer">Cisco Networking Academy</div></div></div>
-      <div class="cert"><span class="ic">⚔️</span><div><div class="name">Ethical Hacker</div><div class="issuer">Cisco Networking Academy</div></div></div>
-      <div class="cert"><span class="ic">🔐</span><div><div class="name">Critical Infrastructure Protection</div><div class="issuer">OPSWAT Academy</div></div></div>
-      <div class="cert"><span class="ic">🌐</span><div><div class="name">CC — Intro to Cybersecurity</div><div class="issuer">ISC²</div></div></div>
+    <div class="wrap row">
+      <h2>Certifications</h2>
+      <ul class="certs">
+        <li><span class="n">ISO/IEC 27001:2022 Information Security Associate™<span class="new">Nouveau</span></span><span class="i">SkillFront · 2026</span></li>
+        <li><span class="n">EBIOS Risk Manager</span><span class="i">Club EBIOS</span></li>
+        <li><span class="n">OPSWAT ICIP (Critical Infrastructure Protection)</span><span class="i">OPSWAT Academy</span></li>
+        <li><span class="n">OECA et ONSA</span><span class="i"></span></li>
+        <li><span class="n">Ethical Hacker</span><span class="i">Cisco Networking Academy</span></li>
+        <li><span class="n">Introduction to Cybersecurity</span><span class="i">Cisco Networking Academy</span></li>
+        <li><span class="n">ISC2 Candidate</span><span class="i">ISC2</span></li>
+      </ul>
     </div>
   </section>
 
-  <section id="contact" style="padding-bottom:60px;">
-    <div class="eyebrow">04 · contact</div>
-    <div class="contact-card">
-      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-      <h2>Let's Connect</h2>
-      <p>À la recherche d'opportunités en cybersécurité — Pentest, SOC, Sécurité réseau, OT/ICS. Motivée, rigoureuse et prête à contribuer dès le premier jour.</p>
-      <span class="tagline">DISPONIBLE — MAROC / REMOTE</span>
-
-      <div class="contact-grid2">
-        <a class="c-item" href="mailto:c.charif1407@uca.ac.ma">
-          <div class="ic">📧</div><div class="k">EMAIL</div><div class="v">c.charif1407@uca.ac.ma</div>
-        </a>
-        <a class="c-item" href="https://www.linkedin.com/in/charif-chaima-28552434b" target="_blank" rel="noopener">
-          <div class="ic">💼</div><div class="k">LINKEDIN</div><div class="v">charif-chaima-28552434b</div>
-        </a>
-        <a class="c-item" href="https://github.com/C-Charif" target="_blank" rel="noopener">
-          <div class="ic">🖥️</div><div class="k">GITHUB</div><div class="v">github.com/C-Charif</div>
-        </a>
-        <a class="c-item" href="tel:+212637620992">
-          <div class="ic">📱</div><div class="k">PHONE</div><div class="v">+212 637 620 992</div>
-        </a>
+  <section id="formation">
+    <div class="wrap row">
+      <h2>Formation</h2>
+      <div>
+        <div class="item">
+          <h3>Cycle ingénieur Security &amp; Information Technologies (SIT)</h3>
+          <p class="meta">FSTG Marrakech, Université Cadi Ayyad · 2024 – présent</p>
+        </div>
+        <div class="item">
+          <h3>DEUG Mathématiques et Informatique</h3>
+          <p class="meta">FS Ben M’Sick, Université Hassan II, Casablanca · 2022 – 2024</p>
+        </div>
+        <div class="item">
+          <h3>Baccalauréat Mathématiques (option A)</h3>
+          <p class="meta">Lycée Errachdi, Boujdour · 2022</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <footer>
-    <span>Chaima Charif · Cybersecurity Engineer · 2026</span>
-    <span>FSTG Marrakech · SIT Program</span>
-  </footer>
+  <section id="contact">
+    <div class="wrap row">
+      <h2>Contact</h2>
+      <div>
+        <p>Je recherche un stage de fin d’études (PFE) à partir de février 2027 en cybersécurité défensive, sécurité OT/ICS ou GRC.</p>
+        <ul class="contact-list" style="margin-top:18px">
+          <li><span>E-mail</span><a href="mailto:c.charif1407@uca.ac.ma">c.charif1407@uca.ac.ma</a></li>
+          <li><span>Téléphone</span><a href="tel:+212637620992">+212 637 620 992</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/charif-chaima-28552434b" target="_blank" rel="noopener">linkedin.com/in/charif-chaima-28552434b</a></li>
+          <li><span>GitHub</span><a href="https://github.com/C-Charif" target="_blank" rel="noopener">github.com/C-Charif</a></li>
+          <li><span>Localisation</span>Marrakech, Maroc</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </main>
 
-<button id="toTop" aria-label="Back to top">↑</button>
-
-<script>
-  // subtle tilt on the hero illustration, following the pointer (desktop only, respects reduced motion)
-  const art = document.querySelector('.hero-art');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (art && !reduceMotion && window.matchMedia('(hover: hover)').matches) {
-    art.style.transition = 'transform .25s ease-out';
-    art.addEventListener('mousemove', (e) => {
-      const r = art.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      art.style.transform = `rotateY(${px * 10}deg) rotateX(${py * -10}deg)`;
-    });
-    art.addEventListener('mouseleave', () => { art.style.transform = 'rotateY(0) rotateX(0)'; });
-  }
-
-  // back to top button
-  const toTop = document.getElementById('toTop');
-  window.addEventListener('scroll', () => {
-    toTop.classList.toggle('show', window.scrollY > 700);
-  });
-  toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
-
-  // project filter tabs
-  const tabs = document.querySelectorAll('#filterTabs button');
-  const cards = document.querySelectorAll('#projGrid .proj-card');
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      const f = tab.dataset.filter;
-      cards.forEach(card => {
-        card.classList.toggle('hidden', f !== 'all' && card.dataset.status !== f);
-      });
-    });
-  });
-</script>
+<footer>
+  <div class="wrap">Chaima Charif · FSTG Marrakech, cycle SIT · 2026</div>
+</footer>
 
 </body>
 </html>
